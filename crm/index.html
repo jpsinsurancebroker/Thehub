@@ -1,0 +1,665 @@
+<title>JPS Client Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+/* Layout: sticky header with four working views (Today, Pipeline, Clients, Numbers) and a right-side client drawer. Brand: JPS burgundy + gold. */
+:root{
+  --bg:#f6f3f4; --surface:#ffffff; --surface-2:#efe9eb; --line:#e0d6d9;
+  --fg:#24161b; --muted:#6e5d63; --accent:#7a0f2e; --accent-fg:#ffffff; --accent-soft:#f3e3e8;
+  --gold:#a8791a; --gold-soft:#f6ecd6;
+  --ok:#1d6b45; --ok-soft:#e1f1e8; --warn:#9a5b00; --warn-soft:#fbeed6; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --shadow:0 10px 30px rgba(60,10,25,.12);
+  --f-display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#150d10; --surface:#1f1418; --surface-2:#2a1c21; --line:#3a2a30;
+  --fg:#f3e9ec; --muted:#b39fa6; --accent:#e0577c; --accent-fg:#1a0a10; --accent-soft:#3a1823;
+  --gold:#e2b65a; --gold-soft:#3a2d12;
+  --ok:#5fcf95; --ok-soft:#173326; --warn:#f0b357; --warn-soft:#3a2a10; --bad:#ff8a80; --bad-soft:#3d1a18;
+  --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#150d10; --surface:#1f1418; --surface-2:#2a1c21; --line:#3a2a30;
+  --fg:#f3e9ec; --muted:#b39fa6; --accent:#e0577c; --accent-fg:#1a0a10; --accent-soft:#3a1823;
+  --gold:#e2b65a; --gold-soft:#3a2d12;
+  --ok:#5fcf95; --ok-soft:#173326; --warn:#f0b357; --warn-soft:#3a2a10; --bad:#ff8a80; --bad-soft:#3d1a18;
+  --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:baseline;gap:8px;margin-right:auto}
+.brand h1{font-size:19px;color:var(--accent)}
+.brand span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+nav{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:999px}
+nav button{border:0;background:transparent;padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--muted)}
+nav button[aria-current="page"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--fg);white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.sm{padding:4px 10px;font-size:12.5px;border-radius:6px}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.danger{color:var(--bad);border-color:var(--bad-soft)}
+.btn.danger.armed{background:var(--bad);color:#fff;border-color:var(--bad)}
+@media (max-width:640px){nav{order:3;width:100%;justify-content:space-between}nav button{flex:1;padding:7px 6px}}
+
+main{padding-block:20px 40px;display:grid;gap:20px}
+.banner{padding:10px 14px;border-radius:8px;background:var(--gold-soft);color:var(--fg);border:1px solid var(--line)}
+.banner.bad{background:var(--bad-soft)}
+
+/* panels */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0}
+.panel.wide{grid-column:1/-1}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ph h2{font-size:15px}
+.count{font-size:12px;font-weight:700;color:var(--muted);background:var(--surface-2);padding:2px 8px;border-radius:999px}
+.empty{color:var(--muted);font-size:13px;padding:6px 0}
+.list{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 8px;border-radius:8px;align-items:center}
+.item:hover{background:var(--surface-2)}
+.item .who{font-weight:600;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.item .who:hover{color:var(--accent);text-decoration:underline}
+.item .sub{grid-column:1/2;color:var(--muted);font-size:12.5px;min-width:0;overflow-wrap:anywhere}
+.item .acts{grid-row:1/3;grid-column:2;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:520px){.item{grid-template-columns:1fr}.item .acts{grid-row:auto;grid-column:1;justify-content:flex-start}}
+
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.gold{background:var(--gold-soft);color:var(--gold)}
+.chip.ex{background:transparent;border:1px dashed var(--line)}
+
+/* board */
+.boardbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;align-items:start}
+.col{background:var(--surface-2);border-radius:var(--r);padding:10px;display:grid;gap:8px;min-height:120px;align-content:start}
+.col.drop{outline:2px dashed var(--accent);outline-offset:-2px}
+.colh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:2px 4px}
+.colh h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.colh small{color:var(--muted);font-size:11.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:6px;cursor:grab;text-align:left;width:100%}
+.card:hover{border-color:var(--muted)}
+.card b{font-size:13.5px}
+.card .meta{display:flex;gap:4px;flex-wrap:wrap}
+.card .line{font-size:12px;color:var(--muted)}
+
+/* table */
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.controls input[type=search]{flex:1 1 220px;min-width:0}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.controls select{width:auto}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface-2)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+td.num,th.num{text-align:right}
+
+/* numbers */
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:2px}
+.kpi small{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.kpi strong{font-family:var(--f-display);font-size:26px}
+.kpi span{color:var(--muted);font-size:12.5px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(110px,150px) 1fr 48px;gap:10px;align-items:center;font-size:13px}
+.bar .track{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+.bar .fill.gold{background:var(--gold)}
+.bar em{font-style:normal;text-align:right;color:var(--muted)}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+.tools .spacer{margin-right:auto}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(20,5,10,.45);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--bg);z-index:41;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.dh h2{font-size:18px;margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.db{overflow-y:auto;padding:18px;display:grid;gap:18px}
+.df{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.df .spacer{margin-right:auto}
+fieldset{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 14px;margin:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--surface)}
+legend{font-family:var(--f-display);font-weight:700;font-size:13px;padding:0 6px}
+label{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:600;min-width:0}
+label.full,.full{grid-column:1/-1}
+@media (max-width:480px){fieldset{grid-template-columns:1fr}}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--fg);font-weight:500;cursor:pointer}
+.checks input{width:auto;margin:0}
+.checks label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.note{font-size:12px;color:var(--muted);grid-column:1/-1}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-column:1/-1}
+.notes li{border-left:3px solid var(--gold);padding:4px 0 4px 10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.notes time{display:block;font-size:11.5px;color:var(--muted)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:60;font-weight:600;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){.drawer{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.6}}}
+</style>
+
+<header>
+  <div class="wrap hrow">
+    <div class="brand"><h1>JPS Client Book</h1><span>Life · Retirement · Debt Freedom</span></div>
+    <nav aria-label="Views">
+      <button data-tab="today">Today</button>
+      <button data-tab="pipeline">Pipeline</button>
+      <button data-tab="clients">Clients</button>
+      <button data-tab="numbers">Numbers</button>
+    </nav>
+    <button class="btn primary" id="newBtn">+ New lead</button>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+  <div id="status" class="banner" hidden></div>
+
+  <section id="v-today" hidden>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><h2>Follow-ups due</h2><span class="count" id="c-follow">0</span></div><ul class="list" id="t-follow"></ul></div>
+      <div class="panel"><div class="ph"><h2>New leads to contact</h2><span class="count" id="c-new">0</span></div><ul class="list" id="t-new"></ul></div>
+      <div class="panel"><div class="ph"><h2>Gone quiet (14+ days)</h2><span class="count" id="c-stalled">0</span></div><ul class="list" id="t-stalled"></ul></div>
+      <div class="panel"><div class="ph"><h2>Birthdays, next 14 days</h2><span class="count" id="c-bday">0</span></div><ul class="list" id="t-bday"></ul></div>
+      <div class="panel"><div class="ph"><h2>Policy anniversaries, next 30 days</h2><span class="count" id="c-anniv">0</span></div><ul class="list" id="t-anniv"></ul></div>
+    </div>
+  </section>
+
+  <section id="v-pipeline" hidden>
+    <div style="display:grid;gap:12px">
+      <div class="boardbar">
+        <span class="chip" id="pipeSum"></span>
+        <label style="display:inline-flex;align-items:center;gap:6px;color:var(--fg);font-weight:500"><input type="checkbox" id="showLost" style="width:auto"> Show Lost / Not Now</label>
+        <span style="color:var(--muted);font-size:12.5px">Drag a card to move it, or click to open.</span>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+
+  <section id="v-clients" hidden>
+    <div style="display:grid;gap:12px">
+      <div class="controls">
+        <input type="search" id="q" placeholder="Search name, phone, email, carrier, tag">
+        <select id="fStage"><option value="">All stages</option></select>
+        <select id="fSource"><option value="">All sources</option></select>
+        <select id="fProduct"><option value="">All products</option></select>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Name</th><th>Stage</th><th>Interest</th><th>Carrier</th><th class="num">Premium / mo</th><th class="num">Face amount</th><th>Source</th><th>Next step</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="v-numbers" hidden>
+    <div style="display:grid;gap:16px">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid">
+        <div class="panel"><div class="ph"><h2>Where leads come from</h2></div><div class="tablewrap" style="border:0"><table style="min-width:420px"><thead><tr><th>Source</th><th class="num">Leads</th><th class="num">Placed</th><th class="num">Close %</th><th class="num">Annual premium</th></tr></thead><tbody id="srcBody"></tbody></table></div></div>
+        <div class="panel"><div class="ph"><h2>Pipeline by stage</h2></div><div class="bars" id="funnel"></div></div>
+        <div class="panel"><div class="ph"><h2>Placed premium by product</h2></div><div class="bars" id="byProduct"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tools">
+    <span class="spacer">Relationships and pipeline only. SSNs, health history and bank info stay in the carrier portals.</span>
+    <button class="btn sm" id="exportBtn" hidden>Export CSV</button>
+    <label class="btn sm" for="importFile" style="color:var(--fg);font-size:12.5px">Import CSV</label>
+    <input type="file" id="importFile" accept=".csv,text/csv" hidden>
+    <button class="btn sm danger" id="clearEx" hidden>Remove example clients</button>
+  </div>
+</main>
+</div>
+
+<div id="drawerRoot" hidden>
+  <div class="overlay" id="overlay"></div>
+  <form class="drawer" id="form" role="dialog" aria-modal="true" aria-labelledby="dTitle" novalidate>
+    <div class="dh"><h2 id="dTitle">New lead</h2><span id="dStageChip" class="chip"></span><button type="button" class="btn ghost" id="closeBtn" aria-label="Close">Close</button></div>
+    <div class="db">
+      <fieldset>
+        <legend>Next step</legend>
+        <label>Stage<select id="f-stage"></select></label>
+        <label>Follow-up date<input type="date" id="f-nextDate"></label>
+        <label class="full">What happens next<input id="f-nextAction" placeholder="e.g. Call to set fact-finder appointment"></label>
+        <div class="full" id="calWrap"></div>
+        <label class="full" id="lostWrap" hidden>Why lost / not now<input id="f-lostReason" placeholder="e.g. Price, timing, went with another agent"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Contact</legend>
+        <label>First name<input id="f-first" autocomplete="off" required></label>
+        <label>Last name<input id="f-last" autocomplete="off"></label>
+        <label>Phone<input id="f-phone" type="tel" autocomplete="off"></label>
+        <label>Email<input id="f-email" type="email" autocomplete="off"></label>
+        <label>City<input id="f-city" autocomplete="off"></label>
+        <label>State<input id="f-state" autocomplete="off" maxlength="20"></label>
+        <label>Date of birth<input id="f-dob" type="date"></label>
+        <label>Instagram handle<input id="f-ig" placeholder="@handle" autocomplete="off"></label>
+        <label class="full">Household (spouse, kids, who depends on them)<input id="f-household" placeholder="e.g. Married to Dana, 2 kids (8, 11)"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Lead source</legend>
+        <label>Source<select id="f-source"></select></label>
+        <label>Referred by<input id="f-referredBy" placeholder="Name of referrer"></label>
+        <label class="full">Tags<input id="f-tags" placeholder="Comma separated, e.g. business owner, homeowner, hot"></label>
+      </fieldset>
+      <fieldset>
+        <legend>What they need</legend>
+        <div class="checks full" id="f-products"></div>
+        <label>Carrier<input id="f-carrier" list="carrierList" placeholder="Carrier name"></label>
+        <label>Monthly premium ($)<input id="f-premium" type="number" min="0" step="1" inputmode="decimal"></label>
+        <label>Face amount ($)<input id="f-face" type="number" min="0" step="1000" inputmode="decimal"></label>
+        <label>Issue / placed date<input id="f-issueDate" type="date"></label>
+        <p class="note">Policy anniversaries on the Today view come from the issue date.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Notes</legend>
+        <label class="full">Add a note<textarea id="f-newNote" rows="3" placeholder="What you talked about, objections, goals. Saved with a timestamp."></textarea></label>
+        <ul class="notes" id="notesList"></ul>
+      </fieldset>
+    </div>
+    <div class="df">
+      <button type="button" class="btn danger spacer" id="delBtn">Delete</button>
+      <button type="button" class="btn" id="cancelBtn">Cancel</button>
+      <button type="submit" class="btn primary" id="saveBtn">Save</button>
+    </div>
+  </form>
+</div>
+<datalist id="carrierList"></datalist>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+const STAGES = ["New Lead","Contacted","Appointment Set","Fact Finder","Presented","App Submitted","Underwriting","Placed","Lost / Not Now"];
+const ACTIVE = STAGES.slice(0,7);
+const SOURCES = ["Instagram","Facebook","Landing Page","Referral","Event / Community","Existing Client","Cold Outreach","Other"];
+const PRODUCTS = ["Term Life","Whole Life","IUL","Final Expense","Mortgage Protection","Annuity","Retirement Protection","Asset Protection","Debt Freedom / Wealth Building"];
+const CARRIERS = ["Mutual of Omaha","Americo","Foresters","Transamerica","National Life Group","F&G","American Equity","North American","Corebridge","Ethos","Banner Life","Protective","Lincoln Financial","Nationwide","Allianz","Athene","Global Atlantic","Penn Mutual","John Hancock","Pacific Life"];
+
+const S = { contacts: [], loaded: false, status: "loading", tab: "today", showLost: false };
+let col = null, dl = null, editing = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD = s => { const [y,m,d] = String(s).split("-").map(Number); return new Date(y, m-1, d); };
+const today = () => ymd(new Date());
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate()+n); return ymd(d); };
+const diffDays = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+const validD = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
+const fmtD = s => validD(s) ? parseD(s).toLocaleDateString(undefined,{month:"short",day:"numeric",year: parseD(s).getFullYear()===new Date().getFullYear()?undefined:"numeric"}) : "";
+const money = n => (Number(n)||0).toLocaleString(undefined,{style:"currency",currency:"USD",maximumFractionDigits:0});
+const name = c => [c.first, c.last].filter(Boolean).join(" ") || "Unnamed";
+const annual = c => (Number(c.monthlyPremium)||0) * 12;
+const placedDate = c => c.placedAt || c.issueDate || "";
+const nextOccur = (s, from) => { if (!validD(s)) return null; const d = parseD(s); const f = parseD(from); let n = new Date(f.getFullYear(), d.getMonth(), d.getDate()); if (n < f) n = new Date(f.getFullYear()+1, d.getMonth(), d.getDate()); return ymd(n); };
+
+/* ---------- toast ---------- */
+let tt;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true, 2800); }
+function errMsg(e){
+  const c = e && e.code;
+  if (c === "quota_exceeded") return "Your book is full. Remove old records to add more.";
+  if (c === "invalid_argument") return "That change was refused. Only you and editors can change this book.";
+  if (c === "revoked" || c === "not_granted") return "Saving is turned off for this view.";
+  return "Couldn't save. Check your connection and try again.";
+}
+
+/* ---------- writes: one at a time per client ---------- */
+const queues = {};
+function write(id, fn){
+  const p = (queues[id] || Promise.resolve()).then(fn).catch(e => { toast(errMsg(e)); throw e; });
+  queues[id] = p.catch(()=>{});
+  return p;
+}
+const now = () => new Date().toISOString();
+
+/* ---------- static options ---------- */
+function fillSelect(el, opts, keepFirst){ el.insertAdjacentHTML("beforeend", opts.map(o=>`<option>${esc(o)}</option>`).join("")); }
+fillSelect($("f-stage"), STAGES); fillSelect($("f-source"), SOURCES);
+fillSelect($("fStage"), STAGES); fillSelect($("fSource"), SOURCES); fillSelect($("fProduct"), PRODUCTS);
+$("carrierList").innerHTML = CARRIERS.map(c=>`<option value="${esc(c)}">`).join("");
+$("f-products").innerHTML = PRODUCTS.map((p,i)=>`<label><input type="checkbox" id="prod-${i}" value="${esc(p)}">${esc(p)}</label>`).join("");
+
+/* ---------- tabs ---------- */
+const TABS = ["today","pipeline","clients","numbers"];
+function setTab(t){
+  if (!TABS.includes(t)) t = "today";
+  S.tab = t;
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.tab===t ? "page" : "false"));
+  TABS.forEach(x => $("v-"+x).hidden = x !== t);
+  render();
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.tab; }));
+addEventListener("hashchange", () => setTab(location.hash.slice(1)));
+
+/* ---------- rendering ---------- */
+function render(){
+  const st = $("status");
+  const msgs = {
+    loading: "Loading your book…",
+    slow: "Your book can't be reached yet. Check your connection; it will load on its own once it can.",
+    nodb: "Open this page signed in to claude.ai to load and save your clients.",
+    error: "Your book stopped syncing. Reload the page to reconnect.",
+  };
+  st.hidden = !msgs[S.status]; st.textContent = msgs[S.status] || ""; st.className = "banner" + (S.status==="error"||S.status==="nodb" ? " bad" : "");
+  $("exportBtn").hidden = !dl || !S.contacts.length;
+  $("clearEx").hidden = !S.contacts.some(c=>c.isExample);
+  if (S.tab==="today") renderToday();
+  if (S.tab==="pipeline") renderBoard();
+  if (S.tab==="clients") renderTable();
+  if (S.tab==="numbers") renderNumbers();
+}
+
+function exChip(c){ return c.isExample ? ` <span class="chip ex">Example</span>` : ""; }
+function calUrl(c){
+  const d = validD(c.nextDate) ? c.nextDate : today();
+  const p = new URLSearchParams({
+    action:"TEMPLATE",
+    text:`${c.nextAction || "Follow up"}: ${name(c)}`,
+    dates:`${d.replace(/-/g,"")}/${addDays(d,1).replace(/-/g,"")}`,
+    details:[c.phone && "Phone: "+c.phone, c.email && "Email: "+c.email, c.products?.length && "Interest: "+c.products.join(", "), "Stage: "+(c.stage||"New Lead")].filter(Boolean).join("\n"),
+  });
+  return "https://calendar.google.com/calendar/render?" + p.toString();
+}
+function itemHTML(c, sub, acts){
+  return `<li class="item"><button class="who" data-open="${esc(c.id)}">${esc(name(c))}</button>${exChip(c)}<div class="acts">${acts||""}</div><div class="sub">${sub}</div></li>`;
+}
+function fill(listId, countId, rows, emptyText){
+  $(countId).textContent = rows.length;
+  $(listId).innerHTML = rows.length ? rows.join("") : `<li class="empty">${esc(emptyText)}</li>`;
+}
+
+function renderToday(){
+  const t = today(), C = S.contacts;
+  const open = C.filter(c => c.stage !== "Lost / Not Now");
+  const due = open.filter(c => validD(c.nextDate) && c.nextDate <= t).sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+  fill("t-follow","c-follow", due.map(c => {
+    const late = diffDays(c.nextDate, t);
+    const chip = late > 0 ? `<span class="chip bad">${late}d overdue</span>` : `<span class="chip warn">Today</span>`;
+    const sub = `${chip} <span class="chip">${esc(c.stage||"New Lead")}</span> ${esc(c.nextAction || "Follow up")}${c.phone ? " · "+esc(c.phone) : ""}`;
+    const acts = `<button class="btn sm" data-done="${esc(c.id)}">Done</button><button class="btn sm" data-snooze="${esc(c.id)}" data-days="1">Tomorrow</button><button class="btn sm" data-snooze="${esc(c.id)}" data-days="3">+3 days</button><a class="btn sm" href="${esc(calUrl(c))}" target="_blank" rel="noopener">Calendar</a>`;
+    return itemHTML(c, sub, acts);
+  }), S.loaded || S.contacts.length ? "Nothing due. Set a follow-up date on every open client so nobody slips." : "Your follow-ups will show here.");
+
+  const fresh = C.filter(c => (c.stage||"New Lead")==="New Lead" && !(c.notes&&c.notes.length)).sort((a,b)=>(a.createdAt||"").localeCompare(b.createdAt||""));
+  fill("t-new","c-new", fresh.map(c => {
+    const age = c.createdAt ? diffDays(c.createdAt.slice(0,10), t) : 0;
+    const chip = age >= 1 ? `<span class="chip ${age>=2?"bad":"warn"}">${age}d waiting</span>` : `<span class="chip ok">Today</span>`;
+    return itemHTML(c, `${chip} ${esc(c.source||"")}${c.phone ? " · "+esc(c.phone) : ""}`, `<button class="btn sm" data-contacted="${esc(c.id)}">Mark contacted</button>`);
+  }), "No untouched leads. Speed to lead wins.");
+
+  const quiet = C.filter(c => ACTIVE.includes(c.stage) && c.stage!=="New Lead" && !(validD(c.nextDate) && c.nextDate >= t) && c.updatedAt && diffDays(c.updatedAt.slice(0,10), t) >= 14)
+    .sort((a,b)=>(a.updatedAt||"").localeCompare(b.updatedAt||""));
+  fill("t-stalled","c-stalled", quiet.map(c => itemHTML(c, `<span class="chip">${esc(c.stage)}</span> Last touched ${diffDays(c.updatedAt.slice(0,10), t)} days ago`, `<button class="btn sm" data-open="${esc(c.id)}">Set next step</button>`)), "Every open deal has a next step.");
+
+  const bdays = C.map(c => ({c, n: nextOccur(c.dob, t)})).filter(x => x.n && diffDays(t, x.n) <= 14).sort((a,b)=>a.n.localeCompare(b.n));
+  fill("t-bday","c-bday", bdays.map(({c,n}) => {
+    const d = diffDays(t,n), turning = parseD(n).getFullYear() - parseD(c.dob).getFullYear();
+    return itemHTML(c, `${d===0?'<span class="chip gold">Today</span>':`<span class="chip">${esc(fmtD(n))}</span>`} Turns ${turning}. Age-up affects pricing, a good reason to call.`, "");
+  }), "No birthdays in the next two weeks.");
+
+  const ann = C.filter(c => c.stage==="Placed").map(c => ({c, n: nextOccur(c.issueDate, t)})).filter(x => x.n && x.n !== x.c.issueDate && diffDays(t, x.n) <= 30).sort((a,b)=>a.n.localeCompare(b.n));
+  fill("t-anniv","c-anniv", ann.map(({c,n}) => {
+    const yrs = parseD(n).getFullYear() - parseD(c.issueDate).getFullYear();
+    return itemHTML(c, `<span class="chip gold">${esc(fmtD(n))}</span> ${yrs} yr review · ${esc(c.carrier||"")} ${c.products?.length?"· "+esc(c.products.join(", ")):""} · ask for referrals`, "");
+  }), "No policy anniversaries in the next 30 days.");
+}
+
+function renderBoard(){
+  const cols = S.showLost ? STAGES : STAGES.filter(s=>s!=="Lost / Not Now");
+  const t = today();
+  const act = S.contacts.filter(c=>ACTIVE.includes(c.stage||"New Lead"));
+  $("pipeSum").textContent = `${act.length} open · ${money(act.reduce((s,c)=>s+annual(c),0))} annual premium in play`;
+  $("board").innerHTML = cols.map(stage => {
+    let items = S.contacts.filter(c => (c.stage||"New Lead")===stage);
+    if (stage==="Placed" || stage==="Lost / Not Now") items.sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||""));
+    else items.sort((a,b)=>(a.nextDate||"9999").localeCompare(b.nextDate||"9999"));
+    const prem = items.reduce((s,c)=>s+annual(c),0);
+    return `<div class="col" data-stage="${esc(stage)}"><div class="colh"><h3>${esc(stage)}</h3><small>${items.length}${prem?` · ${money(prem)}/yr`:""}</small></div>${
+      items.map(c => {
+        let due = "";
+        if (validD(c.nextDate) && ACTIVE.includes(stage)) { const d = diffDays(t, c.nextDate); due = `<span class="chip ${d<0?"bad":d===0?"warn":""}">${d<0?`${-d}d overdue`:d===0?"Today":esc(fmtD(c.nextDate))}</span>`; }
+        else if (ACTIVE.includes(stage)) due = `<span class="chip warn">No next step</span>`;
+        return `<button type="button" class="card" draggable="true" data-id="${esc(c.id)}" data-open="${esc(c.id)}"><b>${esc(name(c))}</b><div class="meta">${due}${c.products?.[0]?`<span class="chip">${esc(c.products[0])}</span>`:""}${c.monthlyPremium?`<span class="chip gold">${money(c.monthlyPremium)}/mo</span>`:""}${c.isExample?'<span class="chip ex">Example</span>':""}</div>${c.nextAction&&ACTIVE.includes(stage)?`<div class="line">${esc(c.nextAction)}</div>`:""}</button>`;
+      }).join("")
+    }</div>`;
+  }).join("");
+}
+
+function renderTable(){
+  const q = $("q").value.trim().toLowerCase(), fs=$("fStage").value, fo=$("fSource").value, fp=$("fProduct").value, t=today();
+  const rows = S.contacts.filter(c => {
+    if (fs && (c.stage||"New Lead")!==fs) return false;
+    if (fo && c.source!==fo) return false;
+    if (fp && !(c.products||[]).includes(fp)) return false;
+    if (!q) return true;
+    return [name(c), c.phone, c.email, c.carrier, c.city, c.ig, (c.tags||[]).join(" "), c.referredBy].join(" ").toLowerCase().includes(q);
+  }).sort((a,b)=>name(a).localeCompare(name(b)));
+  $("tbody").innerHTML = rows.length ? rows.map(c => {
+    const d = validD(c.nextDate) ? diffDays(t,c.nextDate) : null;
+    return `<tr data-open="${esc(c.id)}" tabindex="0"><td><b>${esc(name(c))}</b>${exChip(c)}</td><td><span class="chip ${c.stage==="Placed"?"ok":c.stage==="Lost / Not Now"?"":""}">${esc(c.stage||"New Lead")}</span></td><td>${esc((c.products||[]).join(", "))}</td><td>${esc(c.carrier||"")}</td><td class="num">${c.monthlyPremium?money(c.monthlyPremium):""}</td><td class="num">${c.faceAmount?money(c.faceAmount):""}</td><td>${esc(c.source||"")}</td><td>${d===null?"":`<span class="chip ${d<0?"bad":d===0?"warn":""}">${esc(fmtD(c.nextDate))}</span> ${esc(c.nextAction||"")}`}</td></tr>`;
+  }).join("") : `<tr><td colspan="8" class="empty">${S.contacts.length ? "No clients match those filters." : "No clients yet. Add your first lead with + New lead, or import a CSV."}</td></tr>`;
+}
+
+function renderNumbers(){
+  const C = S.contacts, t = today(), ym = t.slice(0,7), yr = t.slice(0,4);
+  const placed = C.filter(c=>c.stage==="Placed");
+  const pMonth = placed.filter(c=>placedDate(c).startsWith(ym)), pYear = placed.filter(c=>placedDate(c).startsWith(yr));
+  const open = C.filter(c=>ACTIVE.includes(c.stage||"New Lead"));
+  const decided = C.filter(c=>c.stage==="Placed"||c.stage==="Lost / Not Now");
+  const newMonth = C.filter(c=>(c.createdAt||"").startsWith(ym));
+  const sum = a => a.reduce((s,c)=>s+annual(c),0);
+  $("kpis").innerHTML = [
+    ["New leads this month", newMonth.length, `${C.length} in the book`],
+    ["Open pipeline", open.length, `${money(sum(open))} annual premium`],
+    ["Placed this month", pMonth.length, `${money(sum(pMonth))} annual premium`],
+    ["Placed this year", pYear.length, `${money(sum(pYear))} annual premium`],
+    ["Close rate", decided.length ? Math.round(placed.length/decided.length*100)+"%" : "–", `${placed.length} placed of ${decided.length} decided`],
+  ].map(([l,v,s])=>`<div class="kpi"><small>${esc(l)}</small><strong>${esc(v)}</strong><span>${esc(s)}</span></div>`).join("");
+
+  const src = SOURCES.map(s => { const a=C.filter(c=>c.source===s), p=a.filter(c=>c.stage==="Placed"); return {s, n:a.length, p:p.length, prem:sum(p)}; }).filter(x=>x.n).sort((a,b)=>b.prem-a.prem || b.n-a.n);
+  $("srcBody").innerHTML = src.length ? src.map(x=>`<tr><td>${esc(x.s)}</td><td class="num">${x.n}</td><td class="num">${x.p}</td><td class="num">${Math.round(x.p/x.n*100)}%</td><td class="num">${money(x.prem)}</td></tr>`).join("") : `<tr><td colspan="5" class="empty">Set a source on each lead to see which channel actually closes.</td></tr>`;
+
+  const max = Math.max(1, ...STAGES.map(s=>C.filter(c=>(c.stage||"New Lead")===s).length));
+  $("funnel").innerHTML = STAGES.map(s => { const n=C.filter(c=>(c.stage||"New Lead")===s).length; return `<div class="bar"><span>${esc(s)}</span><div class="track"><div class="fill${s==="Placed"?" gold":""}" style="width:${n/max*100}%"></div></div><em>${n}</em></div>`; }).join("");
+
+  const bp = PRODUCTS.map(p=>({p, v: sum(placed.filter(c=>(c.products||[])[0]===p))})).filter(x=>x.v);
+  const pmax = Math.max(1, ...bp.map(x=>x.v));
+  $("byProduct").innerHTML = bp.length ? bp.sort((a,b)=>b.v-a.v).map(x=>`<div class="bar"><span>${esc(x.p)}</span><div class="track"><div class="fill gold" style="width:${x.v/pmax*100}%"></div></div><em>${esc(money(x.v).replace(/\.00$/,""))}</em></div>`).join("") : `<p class="empty">Placed policies show here by their first product.</p>`;
+  document.querySelectorAll("#byProduct .bar").forEach(b=>b.style.gridTemplateColumns="minmax(110px,170px) 1fr 80px");
+}
+
+/* ---------- drawer ---------- */
+const F = k => $("f-"+k);
+function openDrawer(c){
+  editing = c ? c.id : null;
+  const d = c || { stage:"New Lead", source:"Instagram", nextDate: today(), nextAction:"First call / DM reply" };
+  $("dTitle").textContent = c ? name(c) : "New lead";
+  ["first","last","phone","email","city","state","dob","ig","household","referredBy","carrier","issueDate","nextAction","lostReason"].forEach(k => F(k).value = d[k] || "");
+  F("nextDate").value = d.nextDate || "";
+  F("stage").value = d.stage || "New Lead"; F("source").value = d.source || "Other";
+  F("premium").value = d.monthlyPremium || ""; F("face").value = d.faceAmount || "";
+  F("tags").value = (d.tags||[]).join(", ");
+  F("newNote").value = "";
+  PRODUCTS.forEach((p,i)=> $("prod-"+i).checked = (d.products||[]).includes(p));
+  $("notesList").innerHTML = (d.notes||[]).slice().reverse().map(n=>`<li><time>${esc(new Date(n.at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}))}</time>${esc(n.text)}</li>`).join("");
+  $("delBtn").hidden = !c; $("delBtn").classList.remove("armed"); $("delBtn").textContent = "Delete";
+  syncDrawerBits();
+  $("drawerRoot").hidden = false;
+  setTimeout(()=> (c ? F("nextAction") : F("first")).focus(), 30);
+}
+function syncDrawerBits(){
+  const stage = F("stage").value;
+  $("dStageChip").textContent = stage;
+  $("lostWrap").hidden = stage !== "Lost / Not Now";
+  const tmp = { first:F("first").value, last:F("last").value, phone:F("phone").value, email:F("email").value, nextDate:F("nextDate").value, nextAction:F("nextAction").value, stage, products: PRODUCTS.filter((p,i)=>$("prod-"+i).checked) };
+  $("calWrap").innerHTML = validD(tmp.nextDate) ? `<a class="btn sm" href="${esc(calUrl(tmp))}" target="_blank" rel="noopener">Add this follow-up to Google Calendar</a>` : "";
+}
+["stage","nextDate","nextAction","first","last"].forEach(k => F(k).addEventListener("input", syncDrawerBits));
+function closeDrawer(){ $("drawerRoot").hidden = true; editing = null; }
+$("overlay").addEventListener("click", closeDrawer);
+$("closeBtn").addEventListener("click", closeDrawer);
+$("cancelBtn").addEventListener("click", closeDrawer);
+addEventListener("keydown", e => { if (e.key==="Escape" && !$("drawerRoot").hidden) closeDrawer(); });
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!col) { toast("Sign in to claude.ai to save clients."); return; }
+  if (!F("first").value.trim() && !F("last").value.trim()) { toast("Add a name first."); F("first").focus(); return; }
+  const prev = editing ? S.contacts.find(c=>c.id===editing) : null;
+  const notes = prev && prev.notes ? JSON.parse(JSON.stringify(prev.notes)) : [];
+  const nn = F("newNote").value.trim();
+  const stage = F("stage").value;
+  if (prev && prev.stage !== stage) notes.push({ at: now(), text: `Stage: ${prev.stage||"New Lead"} → ${stage}` });
+  if (nn) notes.push({ at: now(), text: nn });
+  const body = {
+    first: F("first").value.trim(), last: F("last").value.trim(), phone: F("phone").value.trim(), email: F("email").value.trim(),
+    city: F("city").value.trim(), state: F("state").value.trim(), dob: F("dob").value, ig: F("ig").value.trim(), household: F("household").value.trim(),
+    source: F("source").value, referredBy: F("referredBy").value.trim(),
+    tags: F("tags").value.split(",").map(s=>s.trim()).filter(Boolean),
+    products: PRODUCTS.filter((p,i)=>$("prod-"+i).checked),
+    carrier: F("carrier").value.trim(), monthlyPremium: Number(F("premium").value)||0, faceAmount: Number(F("face").value)||0, issueDate: F("issueDate").value,
+    stage, nextDate: F("nextDate").value, nextAction: F("nextAction").value.trim(), lostReason: F("lostReason").value.trim(),
+    notes: notes.slice(-200), updatedAt: now(),
+    createdAt: prev?.createdAt || now(), isExample: prev?.isExample || false,
+    placedAt: stage==="Placed" ? (prev?.placedAt || F("issueDate").value || today()) : "",
+  };
+  const ref = prev ? col.doc(prev.id) : col.doc();
+  closeDrawer();
+  try { await write(ref.id, () => ref.set(body)); toast(prev ? "Saved" : "Lead added"); } catch {}
+});
+
+$("delBtn").addEventListener("click", async () => {
+  const b = $("delBtn");
+  if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Click again to delete"; return; }
+  const id = editing; closeDrawer();
+  try { await write(id, () => col.doc(id).delete()); toast("Deleted"); } catch {}
+});
+
+/* ---------- quick actions ---------- */
+function find(id){ return S.contacts.find(c=>c.id===id); }
+async function patch(id, fields, note){
+  const c = find(id); if (!c || !col) return;
+  const notes = c.notes ? JSON.parse(JSON.stringify(c.notes)) : [];
+  if (note) notes.push({ at: now(), text: note });
+  await write(id, () => col.doc(id).update({ ...fields, notes: notes.slice(-200), updatedAt: now() }));
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-open],[data-done],[data-snooze],[data-contacted]");
+  if (!el) return;
+  if (el.dataset.done) { const c = find(el.dataset.done); try { await patch(c.id, { nextDate:"", nextAction:"" }, `Done: ${c.nextAction||"Follow up"}`); toast("Logged. Set the next step."); openDrawer(find(c.id)); } catch {} return; }
+  if (el.dataset.snooze) { const c = find(el.dataset.snooze); try { await patch(c.id, { nextDate: addDays(today(), Number(el.dataset.days)) }); toast("Moved"); } catch {} return; }
+  if (el.dataset.contacted) { const c = find(el.dataset.contacted); try { await patch(c.id, { stage:"Contacted", nextDate: addDays(today(),2), nextAction:"Follow up, book appointment" }, "Stage: New Lead → Contacted"); toast("Marked contacted, follow-up in 2 days"); } catch {} return; }
+  if (el.dataset.open) { const c = find(el.dataset.open); if (c) openDrawer(c); }
+});
+$("tbody").addEventListener("keydown", e => { if (e.key==="Enter" && e.target.dataset.open) openDrawer(find(e.target.dataset.open)); });
+$("newBtn").addEventListener("click", () => openDrawer(null));
+["q","fStage","fSource","fProduct"].forEach(id => $(id).addEventListener("input", renderTable));
+$("showLost").addEventListener("change", e => { S.showLost = e.target.checked; renderBoard(); });
+
+/* drag and drop on the board */
+let dragId = null;
+$("board").addEventListener("dragstart", e => { const c = e.target.closest(".card"); if (!c) return; dragId = c.dataset.id; e.dataTransfer.effectAllowed = "move"; try{ e.dataTransfer.setData("text/plain", dragId); }catch{} });
+$("board").addEventListener("dragover", e => { const col_ = e.target.closest(".col"); if (!col_ || !dragId) return; e.preventDefault(); document.querySelectorAll(".col.drop").forEach(x=>x!==col_&&x.classList.remove("drop")); col_.classList.add("drop"); });
+$("board").addEventListener("dragleave", e => { const col_ = e.target.closest(".col"); if (col_ && !col_.contains(e.relatedTarget)) col_.classList.remove("drop"); });
+$("board").addEventListener("drop", async e => {
+  e.preventDefault(); const col_ = e.target.closest(".col"); document.querySelectorAll(".col.drop").forEach(x=>x.classList.remove("drop"));
+  const id = dragId; dragId = null; if (!col_ || !id) return;
+  const c = find(id), stage = col_.dataset.stage; if (!c || (c.stage||"New Lead")===stage) return;
+  const extra = stage==="Placed" ? { placedAt: c.placedAt || c.issueDate || today() } : {};
+  try { await patch(id, { stage, ...extra }, `Stage: ${c.stage||"New Lead"} → ${stage}`); toast(`Moved to ${stage}`); } catch {}
+});
+$("board").addEventListener("dragend", () => { dragId = null; document.querySelectorAll(".col.drop").forEach(x=>x.classList.remove("drop")); });
+
+/* ---------- export / import / examples ---------- */
+const CSV_COLS = ["first","last","phone","email","city","state","dob","ig","household","source","referredBy","stage","products","carrier","monthlyPremium","faceAmount","issueDate","nextDate","nextAction","tags","lastNote"];
+function csvCell(v){ v = String(v ?? ""); return /[",\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v; }
+$("exportBtn").addEventListener("click", async () => {
+  if (!dl) return;
+  const lines = [CSV_COLS.join(",")].concat(S.contacts.filter(c=>!c.isExample).map(c => CSV_COLS.map(k => csvCell(
+    k==="products"||k==="tags" ? (c[k]||[]).join("; ") : k==="lastNote" ? (c.notes?.length ? c.notes[c.notes.length-1].text : "") : c[k]
+  )).join(",")));
+  try { await dl.save({ filename: `jps-clients-${today()}.csv`, data: lines.join("\n") }); } catch (e) { if (e?.code !== "cancelled" && e?.code !== "declined") toast("Export didn't go through."); }
+});
+function parseCSV(text){
+  const rows=[]; let row=[], cell="", q=false;
+  for (let i=0;i<text.length;i++){
+    const ch=text[i];
+    if (q){ if (ch==='"'){ if (text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=ch; }
+    else if (ch==='"') q=true;
+    else if (ch===','){ row.push(cell); cell=""; }
+    else if (ch==='\n'||ch==='\r'){ if (ch==='\r'&&text[i+1]==='\n') i++; row.push(cell); rows.push(row); row=[]; cell=""; }
+    else cell+=ch;
+  }
+  if (cell||row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()));
+}
+const ALIAS = { "first name":"first", firstname:"first", first:"first", "last name":"last", lastname:"last", last:"last", name:"name", "full name":"name",
+  phone:"phone", "phone number":"phone", mobile:"phone", cell:"phone", email:"email", "email address":"email", city:"city", state:"state",
+  dob:"dob", birthday:"dob", "date of birth":"dob", source:"source", "lead source":"source", stage:"stage", status:"stage", notes:"note", note:"note",
+  carrier:"carrier", product:"products", products:"products", interest:"products", instagram:"ig", ig:"ig", tags:"tags" };
+function toISO(v){ v=(v||"").trim(); if (validD(v)) return v; const m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if(!m) return ""; let y=+m[3]; if(y<100) y+= y>30?1900:2000; return `${y}-${pad(+m[1])}-${pad(+m[2])}`; }
+$("importFile").addEventListener("change", async e => {
+  const file = e.target.files[0]; e.target.value = "";
+  if (!file) return; if (!col) { toast("Sign in to claude.ai to import."); return; }
+  const rows = parseCSV(await file.text()); if (rows.length < 2) { toast("That file has no rows to import."); return; }
+  const head = rows[0].map(h => ALIAS[h.trim().toLowerCase()] || "");
+  if (!head.some(Boolean)) { toast("Couldn't find columns like Name, Phone or Email in that file."); return; }
+  const data = rows.slice(1, 501); let n = 0;
+  toast(`Importing ${data.length} leads…`);
+  for (const r of data){
+    const o = {}; head.forEach((k,i)=>{ if(k) o[k]=(r[i]||"").trim(); });
+    if (o.name && !o.first){ const p=o.name.split(/\s+/); o.first=p.shift(); o.last=p.join(" "); }
+    if (!o.first && !o.last && !o.phone && !o.email) continue;
+    const stage = STAGES.find(s=>s.toLowerCase()===(o.stage||"").toLowerCase()) || "New Lead";
+    const source = SOURCES.find(s=>s.toLowerCase()===(o.source||"").toLowerCase()) || (o.source ? "Other" : "Other");
+    const ts = now();
+    const body = { first:o.first||"", last:o.last||"", phone:o.phone||"", email:o.email||"", city:o.city||"", state:o.state||"", dob:toISO(o.dob), ig:o.ig||"",
+      household:"", source, referredBy:"", tags:(o.tags||"").split(/[;,]/).map(s=>s.trim()).filter(Boolean), products: PRODUCTS.filter(p=>(o.products||"").toLowerCase().includes(p.toLowerCase())),
+      carrier:o.carrier||"", monthlyPremium:0, faceAmount:0, issueDate:"", stage, nextDate: stage==="New Lead"?today():"", nextAction: stage==="New Lead"?"First contact":"",
+      lostReason:"", notes: o.note ? [{at:ts, text:o.note}] : [], createdAt: ts, updatedAt: ts, isExample:false, placedAt:"" };
+    try { await col.doc().set(body); n++; } catch (err) { toast(errMsg(err)); break; }
+  }
+  toast(`Imported ${n} leads`);
+});
+$("clearEx").addEventListener("click", async () => {
+  const b = $("clearEx");
+  if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Click again to remove examples"; setTimeout(()=>{b.classList.remove("armed"); b.textContent="Remove example clients";}, 4000); return; }
+  b.classList.remove("armed"); b.textContent="Remove example clients";
+  for (const c of S.contacts.filter(c=>c.isExample)) { try { await write(c.id, () => col.doc(c.id).delete()); } catch { break; } }
+  toast("Examples removed");
+});
+
+/* ---------- boot ---------- */
+setTab(location.hash.slice(1) || "today");
+(async () => {
+  if (!window.claude || !window.claude.use) { S.status = "nodb"; render(); return; }
+  const db = await window.claude.use("db");
+  if (!db) { S.status = "nodb"; render(); return; }
+  col = db.collection("contacts");
+  const timer = setTimeout(() => { if (!S.loaded) { S.status = "slow"; render(); } }, 10000);
+  col.onSnapshot(snap => {
+    S.contacts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!snap.metadata.fromCache) { S.loaded = true; clearTimeout(timer); S.status = "ok"; }
+    else if (S.status === "loading") S.status = "ok";
+    render();
+  }, err => { clearTimeout(timer); S.status = "error"; render(); });
+  window.claude.use("downloads").then(d => { dl = d; render(); });
+})();
+})();
+</script>
