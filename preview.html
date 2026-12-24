@@ -88,14 +88,32 @@
   footer { background: var(--burgundy-deep); color: #e9dfe2; text-align: center; padding: 40px 24px; font-size: 14px; }
   footer .tag { color: var(--gold); font-weight: 700; margin-bottom: 8px; }
   footer a { color: var(--gold); }
+
+  /* Business card texture */
+  .hero { position: relative; overflow: hidden; padding-bottom: 96px; background: radial-gradient(ellipse 800px 600px at 50% 30%, #6d0a18 0%, #48040c 60%, #1c0104 100%); }
+  .hero .wrap { position: relative; z-index: 2; }
+  .corner { position: absolute; top: 0; width: clamp(90px, 24vw, 330px); height: clamp(150px, 40vw, 470px); filter: drop-shadow(0 6px 10px rgba(0,0,0,.7)); }
+  .corner i, .corner b { position: absolute; inset: 0; }
+  .corner b { background: linear-gradient(135deg, #e8eaed, #6b6f75 45%, #1b1b1d); clip-path: polygon(0 0, 100% 0, 26% 62%, 26% 84%, 0 100%); }
+  .corner i { background: radial-gradient(circle at 20% 15%, rgba(255,80,60,.35), rgba(0,0,0,.55) 85%), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2242%22%20height%3D%2272.75%22%20viewBox%3D%220%200%2042%2072.75%22%3E%3Crect%20width%3D%2242%22%20height%3D%2273%22%20fill%3D%22%23310307%22%2F%3E%3Cg%20fill%3D%22%238f0f1c%22%20stroke%3D%22%23e0342f%22%20stroke-width%3D%222.2%22%20stroke-opacity%3D%22.75%22%3E%3Cpath%20d%3D%22M21%201.5L40%2012.4V34L21%2045%202%2034V12.4Z%22/%3E%3Cpath%20d%3D%22M0%2037.9L19%2048.8V70.4L0%2081.3-19%2070.4V48.8Z%22/%3E%3Cpath%20d%3D%22M42%2037.9L61%2048.8V70.4L42%2081.3%2023%2070.4V48.8Z%22/%3E%3C/g%3E%3C/svg%3E"); clip-path: polygon(0 0, 92% 0, 22% 60%, 22% 82%, 0 96%); }
+  .corner.l { left: 0; } .corner.r { right: 0; transform: scaleX(-1); }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; }
+  .band::before, .band::after { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 17% 0, 21% 55%, 100% 55%, 100% 100%, 0 100%); }
+  .band::before { background: linear-gradient(#ffe36a, #c99200); }
+  .band::after { background: #0d0b0c; top: 7px; }
+  .logo { max-width: 540px; filter: drop-shadow(0 8px 8px rgba(0,0,0,.75)); }
+  @media (max-width: 600px) { .corner { opacity: .7; } }
 </style>
 </head>
 <body>
 
 <!-- HERO -->
 <header class="hero">
+  <div class="corner l" aria-hidden="true"><b></b><i></i></div>
+  <div class="corner r" aria-hidden="true"><b></b><i></i></div>
+  <div class="band" aria-hidden="true"></div>
   <div class="wrap">
-    <img class="logo" src="logo.webp" width="1388" height="760" alt="JPS Consulting Group, LLC. Your Business, Running Smarter.">
+    <img class="logo" src="logo-cut.webp" width="1130" height="580" alt="JPS Consulting Group, LLC. Your Business, Running Smarter.">
 
     <h1>Start small. Get one thing off your plate.</h1>
     <p class="subhead">Most owners don't need a big technology plan. They need one annoying problem gone. We find it, build the fix, train you on it, and then move to the next one.</p>
