@@ -22,10 +22,10 @@
 
   /* Hero */
   .hero {
-    background: radial-gradient(ellipse at center, #8a1435 0%, var(--burgundy) 45%, var(--burgundy-deep) 100%);
+    background: radial-gradient(ellipse 1100px 800px at 50% 25%, #5b0616 0%, #52040f 55%, #2a0209 100%);
     color: #fff; text-align: center; padding: 64px 24px 80px;
   }
-  .logo { width: 100%; max-width: 480px; height: auto; margin: 0 auto 36px; display: block; }
+  .logo { width: 100%; max-width: 640px; height: auto; margin: 0 auto 24px; display: block; }
   .hero h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.2; font-weight: 700; margin-bottom: 20px; }
   .hero .subhead { font-size: 18px; max-width: 640px; margin: 0 auto 32px; opacity: 0.92; }
   .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
@@ -44,6 +44,7 @@
   h2::after { content: ""; display: block; width: 56px; height: 3px; background: var(--gold); margin-top: 12px; }
   p { margin-bottom: 16px; font-size: 17px; }
   .alt { background: #fff; }
+  h3.svc { color: var(--burgundy); font-size: 19px; margin: 22px 0 4px; }
   .divider { border: 0; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
 
   /* Quiz */
@@ -81,40 +82,16 @@
 <!-- HERO -->
 <header class="hero">
   <div class="wrap">
-    <svg class="logo" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JPS Consulting Group, LLC. Your Business, Running Smarter.">
-      <defs>
-        <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f4f6f8"/>
-          <stop offset="50%" stop-color="#b9bec6"/>
-          <stop offset="100%" stop-color="#8e949c"/>
-        </linearGradient>
-        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f6d77a"/>
-          <stop offset="100%" stop-color="#b8861f"/>
-        </linearGradient>
-      </defs>
-      <!-- Ring with gaps at top and bottom -->
-      <path d="M 300 20 A 130 130 0 0 0 170 150" fill="none" stroke="url(#silver)" stroke-width="12" stroke-linecap="butt"/>
-      <path d="M 300 20 A 130 130 0 0 1 430 150" fill="none" stroke="url(#silver)" stroke-width="12" stroke-linecap="butt"/>
-      <path d="M 170 150 A 130 130 0 0 0 300 280" fill="none" stroke="url(#silver)" stroke-width="12" stroke-linecap="butt"/>
-      <path d="M 430 150 A 130 130 0 0 1 300 280" fill="none" stroke="url(#silver)" stroke-width="12" stroke-linecap="butt"/>
-      <!-- JPS monogram -->
-      <text x="300" y="168" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="78" letter-spacing="-2">
-        <tspan fill="url(#silver)">JP</tspan><tspan fill="url(#gold)">S</tspan>
-      </text>
-      <!-- Wordmark -->
-      <text x="300" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="30" textLength="520" lengthAdjust="spacing" fill="url(#silver)">CONSULTING GROUP, LLC</text>
-      <rect x="40" y="342" width="520" height="2" fill="url(#gold)"/>
-      <text x="300" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="20" textLength="520" lengthAdjust="spacing" fill="url(#gold)">YOUR BUSINESS, RUNNING SMARTER.</text>
-    </svg>
+    <img class="logo" src="logo.webp" width="1388" height="760" alt="JPS Consulting Group, LLC. Your Business, Running Smarter.">
 
     <h1>Contractors lose jobs to slow follow-up. Then they lose their evenings to paperwork.</h1>
     <p class="subhead">I spent over 14 years as a contractor. Now I build the systems I wish I had back then, for you, so leads get answered fast, quotes get followed up, and paperwork stops eating your nights.</p>
     <div class="btn-row">
-      <a class="btn btn-gold" href="#quiz">Take the 60-second time check</a>
-      <a class="btn btn-outline" href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free discovery call</a>
+      <a class="btn btn-gold" href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free consultation</a>
+      <a class="btn btn-outline" href="#quiz">Take the 60-second time check</a>
     </div>
-    <p class="email-line">Prefer email? <a href="mailto:jpsconsultinggroupllc@gmail.com">jpsconsultinggroupllc@gmail.com</a></p>
+    <p class="email-line"><a href="tel:+14436912178">Call</a> or <a href="sms:+14436912178">text</a> (443) 691-2178 &middot; <a href="mailto:jpsconsultinggroupllc@gmail.com">Email us</a></p>
+    <p class="email-line">Run a different kind of small business? This works for you too.</p>
   </div>
 </header>
 
@@ -134,8 +111,14 @@
   <div class="wrap">
     <h2>I build it for you</h2>
     <p>Most contractors do not need a new software suite.</p>
-    <p>I find the repeatable parts of your week that are slipping: lead follow-up, quote reminders, invoice nudges, job notes. Then I build the systems that handle them, and I set them up for you.</p>
+    <p>I find the repeatable parts of your week that are slipping: lead follow-up, scheduling, quotes, invoicing, job notes. Then I build the systems that handle them, and I set them up for you.</p>
     <p>You keep doing the work you are good at. The system handles the chasing.</p>
+    <h3 class="svc">Setup</h3>
+    <p>I build it around how you already work and get it running.</p>
+    <h3 class="svc">Training</h3>
+    <p>I show you and your people how to use it.</p>
+    <h3 class="svc">Monthly service</h3>
+    <p>I keep it working and adjust it as your business changes.</p>
   </div>
 </section>
 <hr class="divider">
@@ -155,6 +138,7 @@
 <section class="alt">
   <div class="wrap">
     <h2>Why I believe this, because I live it</h2>
+    <p>I'm James Slingo. I do this because admin work cost me time with my clients and my family. Now when my day is done, I can be fully present at home.</p>
     <p>In my contracting years, quotes, invoices, and sorting paperwork were the biggest drain on my time.</p>
     <p>In my businesses today, I use these same systems for meeting prep, meeting notes, filing, invoices, and proposals. That alone saves me 7 to 10 hours a week in administrative work.</p>
     <p>I'm not selling you a theory. I'm building you what I use.</p>
@@ -275,7 +259,7 @@
 
         <div data-fs-success>
           <div class="result-box"><p id="result-text" style="margin:0"></p></div>
-          <p>I will review this myself and reply with an honest read on whether I can help. Want to talk sooner? <a href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free discovery call.</a></p>
+          <p>I will review this myself and reply with an honest read on whether I can help. Want to talk sooner? <a href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free consultation.</a></p>
         </div>
         <div data-fs-error style="color:var(--burgundy);margin-top:12px;">Something went wrong. Email jpsconsultinggroupllc@gmail.com directly.</div>
       </div>
@@ -289,19 +273,19 @@
 <!-- CLOSING -->
 <section class="alt">
   <div class="wrap" style="text-align:center;">
-    <p style="font-size:14px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;">What the free discovery call looks like</p>
-    <p>Thirty minutes, free. You tell me the biggest task eating your office time. I tell you honestly whether I can help, what I would build, and what it would cost. If it is not a fit, you leave with a clearer picture anyway. No pressure, no software pitch.</p>
+    <p style="font-size:14px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;">What the free consultation looks like</p>
+    <p>Free, on Zoom (30 minutes) or in person (60 minutes) in Virginia within a 60-mile radius. Monday through Friday, based on open times. You tell me the biggest task eating your office time. I tell you honestly whether I can help, what I would build, and what it would cost. If it is not a fit, you leave with a clearer picture anyway. No pressure, no software pitch.</p>
     <p>Run a different kind of small business with clients coming in? The same follow-up problem applies. Start with the 60-second check.</p>
     <h2 style="margin-top:36px;">Your evenings are worth more than your paperwork.</h2>
     <div class="btn-row" style="margin-top:8px;">
-      <a class="btn btn-gold" href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free discovery call</a>
+      <a class="btn btn-gold" href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free consultation</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="tag">Your Business, Running Smarter.</div>
-  <div>JPS Consulting Group | <a href="mailto:jpsconsultinggroupllc@gmail.com">jpsconsultinggroupllc@gmail.com</a></div>
+  <div>JPS Consulting Group LLC | Virginia | <a href="tel:+14436912178">(443) 691-2178</a> | <a href="mailto:jpsconsultinggroupllc@gmail.com">jpsconsultinggroupllc@gmail.com</a></div>
 </footer>
 
 <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
