@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPS Consulting Group | Your Business, Running Smarter</title>
+<style>
+  :root {
+    --burgundy: #7a0f2e;
+    --burgundy-deep: #4a0819;
+    --silver: #c9ccd1;
+    --gold: #d4a53a;
+    --cream: #faf6f0;
+    --ink: #2a1a1f;
+    --muted: #6b5a5f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
+  a { color: var(--burgundy); }
+  section { padding: 72px 24px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  /* Hero */
+  .hero {
+    background: radial-gradient(ellipse 1100px 800px at 50% 25%, #5b0616 0%, #52040f 55%, #2a0209 100%);
+    color: #fff; text-align: center; padding: 64px 24px 80px;
+  }
+  .logo { width: 100%; max-width: 640px; height: auto; margin: 0 auto 24px; display: block; }
+  .hero h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.2; font-weight: 700; margin-bottom: 20px; }
+  .hero .subhead { font-size: 18px; max-width: 640px; margin: 0 auto 32px; opacity: 0.92; }
+  .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 16px 28px; border-radius: 6px; font-weight: 700;
+    text-decoration: none; font-size: 16px; transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-gold { background: var(--gold); color: var(--burgundy-deep); }
+  .btn-outline { border: 2px solid var(--gold); color: var(--gold); }
+  .email-line { margin-top: 22px; font-size: 14px; opacity: 0.85; }
+  .email-line a { color: var(--gold); }
+
+  /* Content sections */
+  h2 { font-size: 28px; color: var(--burgundy); margin-bottom: 18px; line-height: 1.25; }
+  h2::after { content: ""; display: block; width: 56px; height: 3px; background: var(--gold); margin-top: 12px; }
+  p { margin-bottom: 16px; font-size: 17px; }
+  .alt { background: #fff; }
+  h3.svc { color: var(--burgundy); font-size: 19px; margin: 22px 0 4px; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .pick { background: var(--cream); border: 2px solid #e3d3c6; border-radius: 10px; padding: 22px; }
+  .pick strong { display: block; font-size: 20px; color: var(--burgundy); margin-bottom: 8px; line-height: 1.3; }
+  .step { display: flex; gap: 16px; margin-top: 28px; }
+  .step > b { flex: 0 0 40px; height: 40px; border-radius: 50%; background: var(--burgundy); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .step strong { font-size: 21px; color: var(--burgundy); }
+  .step p { margin: 4px 0 0; font-size: 16px; }
+  .calc label { display: block; font-weight: 700; margin: 6px 0; }
+  .calc select, .calc input { width: 100%; font: inherit; margin-bottom: 14px; accent-color: var(--burgundy); }
+  .calc select { padding: 12px; border: 2px solid #e3d3c6; border-radius: 8px; background: #fff; }
+  details { border-bottom: 1px solid #e3d3c6; padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 700; font-size: 18px; }
+  details p { margin: 10px 0 0; }
+  .divider { border: 0; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+
+  /* Quiz */
+  .quiz { background: #fff; border: 1px solid #eadcd0; border-radius: 12px; padding: 32px; }
+  .progress { height: 6px; background: #eee; border-radius: 3px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--gold); width: 0%; transition: width .3s; }
+  .quiz h3 { font-size: 22px; color: var(--burgundy); margin-bottom: 18px; }
+  .options { display: grid; gap: 12px; }
+  .option {
+    background: var(--cream); border: 2px solid #e3d3c6; border-radius: 8px;
+    padding: 16px 18px; font-size: 16px; cursor: pointer; text-align: left;
+    font-family: inherit; color: var(--ink);
+  }
+  .option:hover, .option.selected { border-color: var(--gold); background: #fdf6e6; }
+  .quiz-screen { display: none; }
+  .quiz-screen.active { display: block; }
+  .quiz-form label { display: block; font-weight: 700; margin: 14px 0 6px; font-size: 15px; }
+  .quiz-form input {
+    width: 100%; padding: 14px; border: 2px solid #e3d3c6; border-radius: 8px;
+    font-size: 16px; font-family: inherit;
+  }
+  .quiz-form input:focus { outline: none; border-color: var(--gold); }
+  .quiz-form .submit { margin-top: 22px; width: 100%; border: 0; cursor: pointer; background: var(--burgundy); color: #fff; font-size: 17px; }
+  .result-box { background: #fdf6e6; border-left: 4px solid var(--gold); padding: 18px; border-radius: 6px; margin-bottom: 18px; }
+  .back { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 14px; margin-top: 18px; font-family: inherit; }
+
+  /* Footer */
+  footer { background: var(--burgundy-deep); color: #e9dfe2; text-align: center; padding: 40px 24px; font-size: 14px; }
+  footer .tag { color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+  footer a { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="logo.webp" width="1388" height="760" alt="JPS Consulting Group, LLC. Your Business, Running Smarter.">
+
+    <h1>Start small. Get one thing off your plate.</h1>
+    <p class="subhead">Most owners don't need a big technology plan. They need one annoying problem gone. We find it, build the fix, train you on it, and then move to the next one.</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free consultation</a>
+      <a class="btn btn-outline" href="#quiz">Take the 60-second time check</a>
+    </div>
+    <p class="email-line"><a href="tel:+14436912178">Call</a> or <a href="sms:+14436912178">text</a> (443) 691-2178 &middot; <a href="mailto:jpsconsultinggroupllc@gmail.com">Email us</a></p>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Sound familiar?</h2>
+    
+<div class="picks"><div class="pick"><strong>New customers go cold.</strong><span>Someone reaches out while you are working. You call back tonight. They already booked somebody else. We set up follow-up that answers and keeps checking in.</span></div><div class="pick"><strong>Scheduling takes ten messages.</strong><span>Back and forth to find one time. We let people book an open slot on your calendar and send the reminder for you.</span></div><div class="pick"><strong>Quotes eat your evening.</strong><span>You finish work, then sit down to price the next job. We build a faster way to put quotes together and chase the ones you sent.</span></div><div class="pick"><strong>Finished work sits unbilled.</strong><span>Several jobs in a day means a stack of invoices. We make billing part of finishing the job.</span></div></div><p>Yours isn't here? Bring it to the call.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>What is that job costing you?</h2>
+    <p>Pick one and slide to your number.</p>
+<div class="quiz calc">
+      <label for="c-job">The job you'd fix first</label>
+      <select id="c-job"><option>Follow-ups</option><option>Scheduling</option><option>Quotes</option><option>Invoicing</option><option>Something else</option></select>
+      <label for="c-hrs">Hours a week it takes you and your people: <b id="c-h">8</b></label>
+      <input id="c-hrs" type="range" min="1" max="40" value="8">
+      <div class="result-box" style="margin-top:18px"><p style="margin:0" id="c-out"></p></div>
+      <a class="btn btn-gold" href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Talk through this number</a>
+    </div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Start with one. Move up from there.</h2>
+    
+<div class="step"><b>1</b><div><strong>Free consultation</strong><p><em>For:</em> Owners who know something is eating their time.</p><p><em>What happens:</em> We talk through your week. 30 minutes on Zoom or 60 in person.</p><p><em>You walk away with:</em> A clear first problem to fix, and my honest read on whether I can help.</p></div></div><div class="step"><b>2</b><div><strong>Setup</strong><p><em>For:</em> Owners ready to get rid of that one problem.</p><p><em>What happens:</em> I build the system around the tools you already use and test it with you.</p><p><em>You walk away with:</em> Something working in your business.</p></div></div><div class="step"><b>3</b><div><strong>Training</strong><p><em>For:</em> You and anyone who helps you run the office.</p><p><em>What happens:</em> We practice on your real work.</p><p><em>You walk away with:</em> People who can use it without calling you.</p></div></div><div class="step"><b>4</b><div><strong>Monthly service</strong><p><em>For:</em> Owners who don't want to think about upkeep.</p><p><em>What happens:</em> I watch it, fix what breaks, and make changes. When you are ready, we take on the next problem.</p><p><em>You walk away with:</em> A system that keeps up as your business changes.</p></div></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>I use this in my own businesses</h2>
+    
+<div class="picks"><div class="pick"><strong>Meeting prep and notes</strong><span>I walk in ready and the notes get captured.</span></div><div class="pick"><strong>Filing</strong><span>Paperwork goes where I can find it.</span></div><div class="pick"><strong>Invoices</strong><span>Billing gets done without a late night.</span></div><div class="pick"><strong>Proposals</strong><span>They go out without starting from a blank page.</span></div></div><p>That alone saves me 7 to 10 hours a week in admin work.</p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Who I've worked with</h2>
+    
+<div class="picks"><div class="pick"><strong>Family-owned cabinet shop</strong><span>[CLIENT STORY: what was slow, what you built, what changed]</span></div><div class="pick"><strong>French patisserie, in progress</strong><span>[CLIENT STORY: what you are working on now]</span></div></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Why I do this</h2>
+    
+<p>I'm James Slingo. As a business owner, I watched admin work take time from my clients and my family. You either pay someone to do it and still check behind them, or you do it yourself.</p><p>I found ways to streamline it. Now when my day is done, I can be fully present at home. I want that for you.</p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Your options</h2>
+    
+<div class="picks"><div class="pick"><strong>Do it yourself</strong><span>Cheap to start. You learn the tools, connect them, and fix them at night.</span></div><div class="pick"><strong>Hire someone</strong><span>Takes work off your desk. You still train them and check behind them.</span></div><div class="pick"><strong>Big consulting firm</strong><span>Built for big companies with big teams.</span></div><div class="pick"><strong>Work with me</strong><span>One owner to another. One problem at a time, built around how you already work.</span></div></div>
+  </div>
+</section>
+<!-- 60-SECOND CHECK -->
+<section id="quiz">
+  <div class="wrap">
+    <h2>Start in 60 seconds</h2>
+    <p>A few taps, no typing until the end. I will tell you honestly where your time is going and whether I can help.</p>
+
+    <div class="quiz">
+      <div class="progress"><div class="progress-bar" id="bar"></div></div>
+
+      <!-- Q1 -->
+      <div class="quiz-screen active" data-step="0">
+        <h3>What kind of business do you run?</h3>
+        <div class="options" data-key="trade">
+          <button class="option" type="button">Food, bakery or restaurant</button>
+          <button class="option" type="button">Trades or home services</button>
+          <button class="option" type="button">Shop or manufacturing</button>
+          <button class="option" type="button">Retail</button>
+          <button class="option" type="button">Professional or personal services</button>
+          <button class="option" type="button">Another kind of small business</button>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quiz-screen" data-step="1">
+        <h3>Where do most of your leads come from?</h3>
+        <div class="options" data-key="lead_source">
+          <button class="option" type="button">Phone calls</button>
+          <button class="option" type="button">Referrals</button>
+          <button class="option" type="button">Website, Google</button>
+          <button class="option" type="button">Facebook, social media</button>
+          <button class="option" type="button">A mix</button>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="quiz-screen" data-step="2">
+        <h3>A new customer reaches out while you are busy. How fast do you usually respond?</h3>
+        <div class="options" data-key="response_speed">
+          <button class="option" type="button">Within 5 minutes</button>
+          <button class="option" type="button">Within the hour</button>
+          <button class="option" type="button">Same day</button>
+          <button class="option" type="button">Next day or later</button>
+          <button class="option" type="button">Honestly, it slips</button>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="quiz-screen" data-step="3">
+        <h3>What eats most of your time after hours? Pick the biggest one.</h3>
+        <div class="options" data-key="evening_drain">
+          <button class="option" type="button">Working up quotes or orders</button>
+          <button class="option" type="button">Chasing quotes I already sent</button>
+          <button class="option" type="button">Invoices and payments</button>
+          <button class="option" type="button">Sorting paperwork and filing</button>
+          <button class="option" type="button">Scheduling and notes</button>
+          <button class="option" type="button">Returning calls and texts</button>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="quiz-screen" data-step="4">
+        <h3>How do you run the office now?</h3>
+        <div class="options" data-key="office_setup">
+          <button class="option" type="button">Paper and phone</button>
+          <button class="option" type="button">Spreadsheets and email</button>
+          <button class="option" type="button">Software I like</button>
+          <button class="option" type="button">Software I pay for and barely use</button>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="quiz-screen" data-step="5">
+        <h3>What do you have to work with?</h3>
+        <div class="options" data-key="equipment">
+          <button class="option" type="button">A computer</button>
+          <button class="option" type="button">A tablet</button>
+          <button class="option" type="button">A smartphone</button>
+          <button class="option" type="button">All of them</button>
+        </div>
+      </div>
+
+      <!-- CONTACT + FORMSPREE -->
+      <div class="quiz-screen" data-step="6">
+        <form id="time-check-form" class="quiz-form">
+          <input type="hidden" name="trade" id="fs-trade" />
+          <input type="hidden" name="lead_source" id="fs-lead-source" />
+          <input type="hidden" name="response_speed" id="fs-response-speed" />
+          <input type="hidden" name="evening_drain" id="fs-evening-drain" />
+          <input type="hidden" name="office_setup" id="fs-office-setup" />
+          <input type="hidden" name="equipment" id="fs-equipment" />
+          <input type="hidden" name="result_type" id="fs-result-type" />
+
+          <label for="first_name">First name</label>
+          <input type="text" id="first_name" name="first_name" data-fs-field required />
+          <span data-fs-error="first_name"></span>
+
+          <label for="business_name">Business name</label>
+          <input type="text" id="business_name" name="business_name" data-fs-field />
+          <span data-fs-error="business_name"></span>
+
+          <label for="email">Best email</label>
+          <input type="email" id="email" name="email" data-fs-field required />
+          <span data-fs-error="email"></span>
+
+          <label for="mobile">Best mobile (optional, for your result by text)</label>
+          <input type="tel" id="mobile" name="mobile" data-fs-field />
+          <span data-fs-error="mobile"></span>
+
+          <button type="submit" class="btn btn-gold submit" data-fs-submit-btn>See my result</button>
+        </form>
+
+        <div data-fs-success>
+          <div class="result-box"><p id="result-text" style="margin:0"></p></div>
+          <p>I will review this myself and reply with an honest read on whether I can help. Want to talk sooner? <a href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free consultation.</a></p>
+        </div>
+        <div data-fs-error style="color:var(--burgundy);margin-top:12px;">Something went wrong. Email jpsconsultinggroupllc@gmail.com directly.</div>
+      </div>
+
+      <button class="back" type="button" id="back">← Back</button>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<section>
+  <div class="wrap">
+    <h2>Questions owners ask</h2>
+    
+<details><summary>Do I need new software?</summary><p>Often, no. We start with what you have.</p></details><details><summary>I run on paper and phone. Is that a problem?</summary><p>No. If you have a computer, a smartphone or a tablet, we can start there.</p></details><details><summary>What does it cost?</summary><p>Every business is different, so I price each job after we talk. The consultation is free.</p></details><details><summary>Where do you work?</summary><p>On Zoom, or in person in Virginia within a 60-mile radius.</p></details><details><summary>What if my problem is not on this page?</summary><p>Bring it to the consultation. If I can't help, I'll tell you.</p></details>
+  </div>
+</section>
+<!-- CLOSING -->
+<section class="alt">
+  <div class="wrap" style="text-align:center;">
+    <p style="font-size:14px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;">What the free consultation looks like</p>
+    <p>Free, on Zoom (30 minutes) or in person (60 minutes) in Virginia within a 60-mile radius. Monday through Friday, based on open times. You tell me the biggest task eating your office time. I tell you honestly whether I can help, what I would build, and what it would cost. If it is not a fit, you leave with a clearer picture anyway. No pressure, no software pitch.</p>
+    <p>Not ready to talk yet? Start with the 60-second check.</p>
+    <h2 style="margin-top:36px;">Your time is worth more than your paperwork.</h2>
+    <div class="btn-row" style="margin-top:8px;">
+      <a class="btn btn-gold" href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free consultation</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="tag">Your Business, Running Smarter.</div>
+  <div>JPS Consulting Group LLC | Virginia | <a href="tel:+14436912178">(443) 691-2178</a> | <a href="mailto:jpsconsultinggroupllc@gmail.com">jpsconsultinggroupllc@gmail.com</a></div>
+</footer>
+
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+<script>
+  // Quiz navigation and answer capture
+  const screens = document.querySelectorAll('.quiz-screen');
+  const bar = document.getElementById('bar');
+  const back = document.getElementById('back');
+  const answers = {};
+  let step = 0;
+
+  function show(i) {
+    screens.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    bar.style.width = ((i) / (screens.length - 1)) * 100 + '%';
+    back.style.visibility = i === 0 ? 'hidden' : 'visible';
+  }
+
+  document.querySelectorAll('.options').forEach(group => {
+    const key = group.dataset.key;
+    group.querySelectorAll('.option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        answers[key] = btn.textContent.trim();
+        setTimeout(() => { step++; show(step); }, 180);
+      });
+    });
+  });
+
+  back.addEventListener('click', () => { if (step > 0) { step--; show(step); } });
+
+  // Result logic based on Q3 (speed) and Q4 (evenings)
+  function buildResult() {
+    const slow = answers.response_speed === 'Next day or later' || answers.response_speed === 'Honestly, it slips';
+    const evenings = answers.evening_drain || 'your admin work';
+    if (slow) {
+      return { type: 'speed', text: 'Your biggest leak is speed. The first system I would build you is lead response.' };
+    }
+    if (answers.office_setup === 'Paper and phone') {
+      return { type: 'paper', text: 'Your leads are covered. Your evenings are not. Good news: paper and phone is a clean place to start. Nothing to undo. The first system I would look at is ' + evenings.toLowerCase() + '.' };
+    }
+    return { type: 'evenings', text: 'Your leads are covered. Your evenings are not. The first system I would look at is ' + evenings.toLowerCase() + '.' };
+  }
+
+  // Fill hidden fields and result text before Formspree submits
+  const form = document.getElementById('time-check-form');
+  form.addEventListener('submit', () => {
+    const r = buildResult();
+    document.getElementById('result-text').textContent = r.text;
+    document.getElementById('fs-trade').value = answers.trade || '';
+    document.getElementById('fs-lead-source').value = answers.lead_source || '';
+    document.getElementById('fs-response-speed').value = answers.response_speed || '';
+    document.getElementById('fs-evening-drain').value = answers.evening_drain || '';
+    document.getElementById('fs-office-setup').value = answers.office_setup || '';
+    document.getElementById('fs-equipment').value = answers.equipment || '';
+    document.getElementById('fs-result-type').value = r.type;
+  });
+
+  // Formspree AJAX binding
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#time-check-form', formId: 'mbggprpa' });
+
+  const hrs = document.getElementById('c-hrs');
+  function calc() {
+    const yearly = hrs.value * 50;
+    document.getElementById('c-h').textContent = hrs.value;
+    document.getElementById('c-out').textContent = 'That is ' + yearly.toLocaleString() + ' hours a year, or about ' + Math.round(yearly / 40) + ' full work weeks.';
+  }
+  hrs.addEventListener('input', calc);
+  calc();
+</script>
+</body>
+</html>
