@@ -20,14 +20,6 @@
   section { padding: 72px 24px; }
   .wrap { max-width: 760px; margin: 0 auto; }
 
-  /* Hero */
-  .hero {
-    background: radial-gradient(ellipse 1100px 800px at 50% 25%, #5b0616 0%, #52040f 55%, #2a0209 100%);
-    color: #fff; text-align: center; padding: 64px 24px 80px;
-  }
-  .logo { width: 100%; max-width: 640px; height: auto; margin: 0 auto 24px; display: block; }
-  .hero h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.2; font-weight: 700; margin-bottom: 20px; }
-  .hero .subhead { font-size: 18px; max-width: 640px; margin: 0 auto 32px; opacity: 0.92; }
   .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .btn {
     display: inline-block; padding: 16px 28px; border-radius: 6px; font-weight: 700;
@@ -97,51 +89,69 @@
   footer .tag { color: var(--gold); font-weight: 700; margin-bottom: 8px; }
   footer a { color: var(--gold); }
 
-  /* Business card texture */
-  .hero { position: relative; overflow: hidden; padding-bottom: 96px; background: radial-gradient(ellipse 800px 600px at 50% 30%, #6d0a18 0%, #48040c 60%, #1c0104 100%); }
-  .hero .wrap { position: relative; z-index: 2; }
-  .corner { position: absolute; top: 0; width: clamp(90px, 24vw, 330px); height: clamp(150px, 40vw, 470px); filter: drop-shadow(0 6px 10px rgba(0,0,0,.7)); }
-  .corner i, .corner b { position: absolute; inset: 0; }
-  .corner b { background: linear-gradient(135deg, #e8eaed, #6b6f75 45%, #1b1b1d); clip-path: polygon(0 0, 100% 0, 26% 62%, 26% 84%, 0 100%); }
-  .corner i { background: radial-gradient(circle at 20% 15%, rgba(255,80,60,.35), rgba(0,0,0,.55) 85%), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2242%22%20height%3D%2272.75%22%20viewBox%3D%220%200%2042%2072.75%22%3E%3Crect%20width%3D%2242%22%20height%3D%2273%22%20fill%3D%22%23310307%22%2F%3E%3Cg%20fill%3D%22%238f0f1c%22%20stroke%3D%22%23e0342f%22%20stroke-width%3D%222.2%22%20stroke-opacity%3D%22.75%22%3E%3Cpath%20d%3D%22M21%201.5L40%2012.4V34L21%2045%202%2034V12.4Z%22/%3E%3Cpath%20d%3D%22M0%2037.9L19%2048.8V70.4L0%2081.3-19%2070.4V48.8Z%22/%3E%3Cpath%20d%3D%22M42%2037.9L61%2048.8V70.4L42%2081.3%2023%2070.4V48.8Z%22/%3E%3C/g%3E%3C/svg%3E"); clip-path: polygon(0 0, 92% 0, 22% 60%, 22% 82%, 0 96%); }
-  .corner.l { left: 0; } .corner.r { right: 0; transform: scaleX(-1); }
-  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; }
-  .band::before, .band::after { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 17% 0, 21% 55%, 100% 55%, 100% 100%, 0 100%); }
-  .band::before { background: linear-gradient(#ffe36a, #c99200); }
-  .band::after { background: #0d0b0c; top: 7px; }
-  .logo { max-width: 540px; filter: drop-shadow(0 8px 8px rgba(0,0,0,.75)); }
-  @media (max-width: 600px) { .corner { opacity: .7; } }
   h2.center::after { margin-left: auto; margin-right: auto; }
+  /* New front */
+  html { scroll-behavior: smooth; }
+  section, header { scroll-margin-top: 76px; }
+  .top { position: sticky; top: 0; z-index: 20; background: #23020a; border-bottom: 1px solid rgba(212,165,58,.35); }
+  nav, .hero .body, .strip { position: relative; width: 100%; max-width: 1180px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+  nav { display: flex; align-items: center; gap: 30px; padding-top: 14px; padding-bottom: 14px; font-size: 15px; color: #fff; }
+  .brand { font-weight: 800; letter-spacing: .18em; margin-right: auto; }
+  .brand b { font-size: 26px; letter-spacing: .02em; margin-right: 10px; color: #e4e6e9; } .brand b i { font-style: normal; color: #e8b84a; }
+  nav a { color: #fff; text-decoration: none; }
+  nav a.book { border: 1px solid #d4a53a; border-radius: 6px; padding: 10px 18px; color: #e8b84a; font-weight: 700; }
+  .hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(ellipse 60% 55% at 78% 46%, rgba(212,165,58,.30), transparent 70%), radial-gradient(ellipse 90% 80% at 70% 30%, #7a0f2e, #3a0412 55%, #140004); }
+  .hex { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(105deg, transparent 30%, #000 85%); mask-image: linear-gradient(105deg, transparent 30%, #000 85%); }
+  .hero .body { display: grid; grid-template-columns: 1.25fr .75fr; gap: 32px; align-items: center; padding-top: 52px; padding-bottom: 8px; }
+  .eyebrow { color: #e8b84a; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(42px, 6vw, 74px); line-height: 1.04; letter-spacing: -.025em; font-weight: 800; margin-bottom: 24px; }
+  .hero h1 span { display: block; font-weight: 300; color: #d9d0d2; }
+  .sub { font-size: 19px; max-width: 520px; margin-bottom: 30px; color: #f1e9ea; }
+  .hero .btn-row { justify-content: flex-start; margin-bottom: 18px; }
+  .hero .btn-outline { border: 1px solid rgba(255,255,255,.5); color: #fff; }
+  .small { font-size: 15px; color: #d9d0d2; } .small a { color: #e8b84a; }
+  .emblem { justify-self: center; width: min(340px, 100%); aspect-ratio: 390/384; background: url(logo-cut.webp) no-repeat; background-size: 289.7% auto; background-position: 49.3% 3%; filter: drop-shadow(0 24px 40px rgba(0,0,0,.6)); }
+  .skyline { display: block; position: relative; width: 100%; height: clamp(170px, 20vw, 290px); }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 20px; padding-bottom: 26px; }
+  .strip div { font-size: 15px; color: #d9d0d2; } .strip b { display: block; color: #e8b84a; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+  @media (max-width: 820px) { nav a:not(.book), .brand span { display: none; } .hero .body { grid-template-columns: 1fr; padding-top: 28px; } .emblem { grid-row: 1; width: 170px; } .strip { grid-template-columns: 1fr 1fr; } nav, .hero .body, .strip { padding-left: 20px; padding-right: 20px; } }
+
+  /* Alternating sections */
+  section.cream { background: var(--cream); }
+  section.cream .pick, section.cream .quiz { background: #fff; }
+  section.dark { background: radial-gradient(ellipse 80% 90% at 80% 0%, #5e0b20, #2c020c 70%); color: #fff; }
+  section.dark h2 { color: #fff; }
+  section.dark .pick, section.dark .quiz { color: var(--ink); }
+  .step { align-items: flex-start; gap: 22px; margin-top: 34px; padding-top: 26px; border-top: 1px solid #e3d3c6; }
+  .step > b { flex: 0 0 74px; height: auto; border-radius: 0; background: none; color: #b8862a; justify-content: flex-start; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+  @media (max-width: 600px) { .step > b { flex-basis: 46px; font-size: 36px; } .step { gap: 14px; } }
 </style>
 </head>
 <body>
 
 <!-- HERO -->
+<div class="top"><nav><div class="brand"><b>JP<i>S</i></b><span>CONSULTING GROUP</span></div><a href="#how">How it works</a><a href="#options">Your options</a><a href="#faq">Questions</a><a class="book" href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book a consultation</a></nav></div>
 <header class="hero">
-  <div class="corner l" aria-hidden="true"><b></b><i></i></div>
-  <div class="corner r" aria-hidden="true"><b></b><i></i></div>
-  <div class="band" aria-hidden="true"></div>
-  <div class="wrap">
-    <img class="logo" src="logo-cut.webp" width="1130" height="580" alt="JPS Consulting Group, LLC. Your Business, Running Smarter.">
+<svg class="hex" aria-hidden="true"><defs><pattern id="h" width="56" height="97" patternUnits="userSpaceOnUse"><path d="M28 2 54 17V47L28 62 2 47V17Z M0 50.5 26 65.5V95.5L0 110.5 M56 50.5 30 65.5V95.5L56 110.5" fill="none" stroke="#e0525a" stroke-opacity=".22" stroke-width="2"/></pattern></defs><rect width="100%" height="100%" fill="url(#h)"/></svg>
 
-    <h1>Start small. Get one thing off your plate.</h1>
-    <p class="subhead">Most owners don't need a big technology plan. They need one annoying problem gone. We find it, build the fix, train you on it, and then move to the next one.</p>
-    <div class="btn-row">
-      <a class="btn btn-gold" href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free consultation</a>
-      <a class="btn btn-outline" href="#quiz">Take the 60-second time check</a>
-    </div>
-    <p class="email-line"><a href="tel:+14436912178">Call</a> or <a href="sms:+14436912178">text</a> (443) 691-2178 &middot; <a href="mailto:jpsconsultinggroupllc@gmail.com">Email us</a></p>
-  </div>
+<div class="body"><div>
+<p class="eyebrow">Office automation &middot; Richmond, Virginia</p>
+<h1>Start small.<span>Get one thing off your plate.</span></h1>
+<p class="sub">Most owners don't need a big technology plan. They need one annoying problem gone. We find it, build the fix, train you on it, and then move to the next one.</p>
+<div class="btn-row"><a class="btn btn-gold" href="https://calendar.app.google/bxahoTk4eZU6GCWNA">Book your free consultation</a><a class="btn btn-outline" href="#quiz">Take the 60-second time check</a></div>
+<p class="small">Call or text <a href="tel:+14436912178">(443) 691-2178</a> &middot; <a href="mailto:jpsconsultinggroupllc@gmail.com">Email us</a></p>
+</div><div class="emblem" role="img" aria-label="JPS logo"></div></div>
+<svg class="skyline" viewBox="0 0 1440 290" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of the Richmond, Virginia skyline over the James River"><rect x="20" y="170" width="60" height="60" fill="#4a0a19"/><rect x="95" y="150" width="45" height="80" fill="#4a0a19"/><rect x="180" y="178" width="70" height="52" fill="#4a0a19"/><rect x="300" y="140" width="50" height="90" fill="#4a0a19"/><rect x="395" y="165" width="60" height="65" fill="#4a0a19"/><rect x="520" y="120" width="46" height="110" fill="#4a0a19"/><rect x="640" y="150" width="55" height="80" fill="#4a0a19"/><rect x="905" y="130" width="52" height="100" fill="#4a0a19"/><rect x="1010" y="160" width="70" height="70" fill="#4a0a19"/><rect x="1130" y="145" width="48" height="85" fill="#4a0a19"/><rect x="1240" y="172" width="62" height="58" fill="#4a0a19"/><rect x="1330" y="155" width="70" height="75" fill="#4a0a19"/><rect x="40" y="185" width="90" height="45" fill="#1b0208"/><rect x="46" y="207" width="4" height="6" fill="#e8b84a"/><rect x="58" y="193" width="4" height="6" fill="#e8b84a"/><rect x="70" y="193" width="4" height="6" fill="#e8b84a"/><rect x="70" y="221" width="4" height="6" fill="#e8b84a"/><rect x="82" y="207" width="4" height="6" fill="#e8b84a"/><rect x="82" y="221" width="4" height="6" fill="#e8b84a"/><rect x="94" y="221" width="4" height="6" fill="#e8b84a"/><rect x="106" y="193" width="4" height="6" fill="#e8b84a"/><rect x="140" y="165" width="54" height="65" fill="#1b0208"/><rect x="146" y="173" width="4" height="6" fill="#e8b84a"/><rect x="146" y="215" width="4" height="6" fill="#e8b84a"/><rect x="158" y="173" width="4" height="6" fill="#e8b84a"/><rect x="158" y="215" width="4" height="6" fill="#e8b84a"/><rect x="182" y="173" width="4" height="6" fill="#e8b84a"/><rect x="182" y="187" width="4" height="6" fill="#e8b84a"/><rect x="182" y="201" width="4" height="6" fill="#e8b84a"/><rect x="230" y="190" width="90" height="40" fill="#1b0208"/><rect x="272" y="212" width="4" height="6" fill="#e8b84a"/><rect x="338" y="120" width="40" height="110" fill="#1b0208"/><polygon points="334,120 358,58 382,120" fill="#8d2130"/><rect x="357" y="40" width="2" height="20" fill="#e8b84a"/><circle cx="358" cy="142" r="11" fill="#f2d48a"/><path d="M358 134V142H364" stroke="#1b0208" stroke-width="2" fill="none"/><rect x="378" y="168" width="92" height="62" fill="#1b0208"/><rect x="384" y="176" width="4" height="6" fill="#e8b84a"/><rect x="384" y="218" width="4" height="6" fill="#e8b84a"/><rect x="396" y="190" width="4" height="6" fill="#e8b84a"/><rect x="432" y="218" width="4" height="6" fill="#e8b84a"/><rect x="456" y="218" width="4" height="6" fill="#e8b84a"/><polygon points="378,168 424,142 470,168" fill="#8d2130"/><rect x="485" y="95" width="66" height="135" fill="#1b0208"/><rect x="491" y="117" width="4" height="6" fill="#e8b84a"/><rect x="491" y="131" width="4" height="6" fill="#e8b84a"/><rect x="491" y="145" width="4" height="6" fill="#e8b84a"/><rect x="491" y="173" width="4" height="6" fill="#e8b84a"/><rect x="491" y="187" width="4" height="6" fill="#e8b84a"/><rect x="503" y="103" width="4" height="6" fill="#e8b84a"/><rect x="503" y="187" width="4" height="6" fill="#e8b84a"/><rect x="515" y="131" width="4" height="6" fill="#e8b84a"/><rect x="515" y="145" width="4" height="6" fill="#e8b84a"/><rect x="515" y="159" width="4" height="6" fill="#e8b84a"/><rect x="515" y="173" width="4" height="6" fill="#e8b84a"/><rect x="515" y="215" width="4" height="6" fill="#e8b84a"/><rect x="527" y="103" width="4" height="6" fill="#e8b84a"/><rect x="539" y="103" width="4" height="6" fill="#e8b84a"/><rect x="539" y="201" width="4" height="6" fill="#e8b84a"/><rect x="560" y="150" width="40" height="80" fill="#1b0208"/><rect x="566" y="158" width="4" height="6" fill="#e8b84a"/><rect x="566" y="172" width="4" height="6" fill="#e8b84a"/><rect x="566" y="186" width="4" height="6" fill="#e8b84a"/><rect x="566" y="200" width="4" height="6" fill="#e8b84a"/><rect x="578" y="158" width="4" height="6" fill="#e8b84a"/><rect x="578" y="172" width="4" height="6" fill="#e8b84a"/><rect x="578" y="186" width="4" height="6" fill="#e8b84a"/><rect x="578" y="200" width="4" height="6" fill="#e8b84a"/><rect x="590" y="158" width="4" height="6" fill="#e8b84a"/><rect x="590" y="200" width="4" height="6" fill="#e8b84a"/><rect x="590" y="214" width="4" height="6" fill="#e8b84a"/><rect x="612" y="192" width="190" height="38" fill="#1b0208"/><rect x="645" y="150" width="124" height="6" fill="#e9dfd2"/><polygon points="642,150 707,118 772,150" fill="#e9dfd2"/><rect x="652" y="156" width="7" height="40" fill="#d8ccbf"/><rect x="670" y="156" width="7" height="40" fill="#d8ccbf"/><rect x="688" y="156" width="7" height="40" fill="#d8ccbf"/><rect x="706" y="156" width="7" height="40" fill="#d8ccbf"/><rect x="724" y="156" width="7" height="40" fill="#d8ccbf"/><rect x="742" y="156" width="7" height="40" fill="#d8ccbf"/><rect x="760" y="156" width="7" height="40" fill="#d8ccbf"/><rect x="640" y="196" width="134" height="6" fill="#e9dfd2"/><rect x="815" y="80" width="44" height="150" fill="#1b0208"/><rect x="821" y="116" width="4" height="6" fill="#e8b84a"/><rect x="821" y="186" width="4" height="6" fill="#e8b84a"/><rect x="821" y="200" width="4" height="6" fill="#e8b84a"/><rect x="833" y="88" width="4" height="6" fill="#e8b84a"/><rect x="833" y="116" width="4" height="6" fill="#e8b84a"/><rect x="833" y="130" width="4" height="6" fill="#e8b84a"/><rect x="833" y="172" width="4" height="6" fill="#e8b84a"/><rect x="833" y="200" width="4" height="6" fill="#e8b84a"/><rect x="845" y="130" width="4" height="6" fill="#e8b84a"/><rect x="845" y="158" width="4" height="6" fill="#e8b84a"/><rect x="833" y="56" width="8" height="24" fill="#1b0208"/><rect x="874" y="40" width="58" height="190" fill="#2a0610"/><rect x="880" y="48" width="2" height="182" fill="#b9a9ae"/><rect x="888" y="48" width="2" height="182" fill="#b9a9ae"/><rect x="896" y="48" width="2" height="182" fill="#b9a9ae"/><rect x="904" y="48" width="2" height="182" fill="#b9a9ae"/><rect x="912" y="48" width="2" height="182" fill="#b9a9ae"/><rect x="920" y="48" width="2" height="182" fill="#b9a9ae"/><rect x="870" y="36" width="66" height="6" fill="#c9b9bd"/><rect x="948" y="120" width="76" height="110" fill="#1b0208"/><rect x="954" y="128" width="4" height="6" fill="#e8b84a"/><rect x="966" y="128" width="4" height="6" fill="#e8b84a"/><rect x="966" y="170" width="4" height="6" fill="#e8b84a"/><rect x="966" y="184" width="4" height="6" fill="#e8b84a"/><rect x="966" y="198" width="4" height="6" fill="#e8b84a"/><rect x="966" y="212" width="4" height="6" fill="#e8b84a"/><rect x="990" y="128" width="4" height="6" fill="#e8b84a"/><rect x="990" y="142" width="4" height="6" fill="#e8b84a"/><rect x="990" y="156" width="4" height="6" fill="#e8b84a"/><rect x="990" y="170" width="4" height="6" fill="#e8b84a"/><rect x="1002" y="170" width="4" height="6" fill="#e8b84a"/><rect x="1014" y="156" width="4" height="6" fill="#e8b84a"/><rect x="1036" y="158" width="50" height="72" fill="#1b0208"/><rect x="1042" y="222" width="4" height="6" fill="#e8b84a"/><rect x="1054" y="166" width="4" height="6" fill="#e8b84a"/><rect x="1054" y="180" width="4" height="6" fill="#e8b84a"/><rect x="1054" y="222" width="4" height="6" fill="#e8b84a"/><rect x="1078" y="166" width="4" height="6" fill="#e8b84a"/><rect x="1078" y="180" width="4" height="6" fill="#e8b84a"/><rect x="1094" y="100" width="62" height="130" fill="#1b0208"/><rect x="1100" y="164" width="4" height="6" fill="#e8b84a"/><rect x="1100" y="178" width="4" height="6" fill="#e8b84a"/><rect x="1100" y="206" width="4" height="6" fill="#e8b84a"/><rect x="1112" y="108" width="4" height="6" fill="#e8b84a"/><rect x="1112" y="136" width="4" height="6" fill="#e8b84a"/><rect x="1124" y="164" width="4" height="6" fill="#e8b84a"/><rect x="1124" y="192" width="4" height="6" fill="#e8b84a"/><rect x="1124" y="206" width="4" height="6" fill="#e8b84a"/><rect x="1136" y="108" width="4" height="6" fill="#e8b84a"/><rect x="1136" y="220" width="4" height="6" fill="#e8b84a"/><rect x="1148" y="122" width="4" height="6" fill="#e8b84a"/><rect x="1148" y="136" width="4" height="6" fill="#e8b84a"/><polygon points="1094,100 1125,78 1156,100" fill="#1b0208"/><rect x="1170" y="170" width="90" height="60" fill="#1b0208"/><rect x="1200" y="220" width="4" height="6" fill="#e8b84a"/><rect x="1212" y="220" width="4" height="6" fill="#e8b84a"/><rect x="1224" y="178" width="4" height="6" fill="#e8b84a"/><rect x="1224" y="206" width="4" height="6" fill="#e8b84a"/><rect x="1224" y="220" width="4" height="6" fill="#e8b84a"/><rect x="1236" y="178" width="4" height="6" fill="#e8b84a"/><rect x="1248" y="178" width="4" height="6" fill="#e8b84a"/><rect x="1248" y="220" width="4" height="6" fill="#e8b84a"/><rect x="1272" y="140" width="48" height="90" fill="#1b0208"/><rect x="1278" y="176" width="4" height="6" fill="#e8b84a"/><rect x="1290" y="176" width="4" height="6" fill="#e8b84a"/><rect x="1302" y="148" width="4" height="6" fill="#e8b84a"/><rect x="1302" y="190" width="4" height="6" fill="#e8b84a"/><rect x="1332" y="188" width="90" height="42" fill="#1b0208"/><rect x="1338" y="196" width="4" height="6" fill="#e8b84a"/><rect x="1350" y="210" width="4" height="6" fill="#e8b84a"/><rect x="1362" y="224" width="4" height="6" fill="#e8b84a"/><rect x="1374" y="196" width="4" height="6" fill="#e8b84a"/><rect x="1374" y="210" width="4" height="6" fill="#e8b84a"/><rect x="1386" y="196" width="4" height="6" fill="#e8b84a"/><rect x="1386" y="210" width="4" height="6" fill="#e8b84a"/><rect x="1398" y="224" width="4" height="6" fill="#e8b84a"/><rect x="1410" y="196" width="4" height="6" fill="#e8b84a"/><rect x="0" y="222" width="1440" height="14" fill="#0f0104"/><path d="M0 262V252Q36 222 72 252V262H66V254Q36 232 6 254V262Z" fill="#0f0104"/><path d="M72 262V252Q108 222 144 252V262H138V254Q108 232 78 254V262Z" fill="#0f0104"/><path d="M144 262V252Q180 222 216 252V262H210V254Q180 232 150 254V262Z" fill="#0f0104"/><path d="M216 262V252Q252 222 288 252V262H282V254Q252 232 222 254V262Z" fill="#0f0104"/><path d="M288 262V252Q324 222 360 252V262H354V254Q324 232 294 254V262Z" fill="#0f0104"/><path d="M360 262V252Q396 222 432 252V262H426V254Q396 232 366 254V262Z" fill="#0f0104"/><path d="M432 262V252Q468 222 504 252V262H498V254Q468 232 438 254V262Z" fill="#0f0104"/><path d="M504 262V252Q540 222 576 252V262H570V254Q540 232 510 254V262Z" fill="#0f0104"/><path d="M576 262V252Q612 222 648 252V262H642V254Q612 232 582 254V262Z" fill="#0f0104"/><path d="M648 262V252Q684 222 720 252V262H714V254Q684 232 654 254V262Z" fill="#0f0104"/><path d="M720 262V252Q756 222 792 252V262H786V254Q756 232 726 254V262Z" fill="#0f0104"/><path d="M792 262V252Q828 222 864 252V262H858V254Q828 232 798 254V262Z" fill="#0f0104"/><path d="M864 262V252Q900 222 936 252V262H930V254Q900 232 870 254V262Z" fill="#0f0104"/><path d="M936 262V252Q972 222 1008 252V262H1002V254Q972 232 942 254V262Z" fill="#0f0104"/><path d="M1008 262V252Q1044 222 1080 252V262H1074V254Q1044 232 1014 254V262Z" fill="#0f0104"/><path d="M1080 262V252Q1116 222 1152 252V262H1146V254Q1116 232 1086 254V262Z" fill="#0f0104"/><path d="M1152 262V252Q1188 222 1224 252V262H1218V254Q1188 232 1158 254V262Z" fill="#0f0104"/><path d="M1224 262V252Q1260 222 1296 252V262H1290V254Q1260 232 1230 254V262Z" fill="#0f0104"/><path d="M1296 262V252Q1332 222 1368 252V262H1362V254Q1332 232 1302 254V262Z" fill="#0f0104"/><path d="M1368 262V252Q1404 222 1440 252V262H1434V254Q1404 232 1374 254V262Z" fill="#0f0104"/><rect x="0" y="233" width="1440" height="3" fill="#0f0104"/><rect x="20" y="279" width="44" height="2" fill="#d4a53a"/><rect x="115" y="269" width="41" height="2" fill="#d4a53a"/><rect x="210" y="268" width="68" height="2" fill="#d4a53a"/><rect x="305" y="270" width="51" height="2" fill="#d4a53a"/><rect x="400" y="282" width="28" height="2" fill="#d4a53a"/><rect x="495" y="272" width="25" height="2" fill="#d4a53a"/><rect x="590" y="278" width="29" height="2" fill="#d4a53a"/><rect x="685" y="280" width="40" height="2" fill="#d4a53a"/><rect x="780" y="269" width="62" height="2" fill="#d4a53a"/><rect x="875" y="281" width="38" height="2" fill="#d4a53a"/><rect x="970" y="269" width="40" height="2" fill="#d4a53a"/><rect x="1065" y="281" width="31" height="2" fill="#d4a53a"/><rect x="1160" y="275" width="24" height="2" fill="#d4a53a"/><rect x="1255" y="273" width="59" height="2" fill="#d4a53a"/><rect x="1350" y="274" width="41" height="2" fill="#d4a53a"/></svg><div class="strip"><div><b>Follow-ups</b>Stay in front of your customers.</div><div><b>Scheduling</b>Let people book themselves.</div><div><b>Quotes</b>Send them faster.</div><div><b>Invoicing</b>Bill when the job is done.</div></div>
 </header>
 
-<section class="alt">
+<section class="cream">
   <div class="wrap">
     <h2>Sound familiar?</h2>
     
 <div class="picks"><div class="pick"><strong>New customers go cold.</strong><span>We set up follow-ups that keep you front of mind with your customers.</span></div><div class="pick"><strong>Scheduling takes ten messages.</strong><span>We let people book on your calendar and send reminders to you and your client.</span></div><div class="pick"><strong>Quotes eat up your evening.</strong><span>We build a faster way to put your quotes together and follow up with the ones you've already sent.</span></div><div class="pick"><strong>Finished work sits unbilled.</strong><span>Several jobs in a day means a stack of invoices. We make billing a part of finishing the job.</span></div></div><p class="bring">Yours isn't here? Bring it to the call.</p>
   </div>
 </section>
-<section>
+<section class="dark">
   <div class="wrap">
     <h2>What is that job costing you?</h2>
     <p>Pick one and slide to your number.</p>
@@ -164,35 +174,35 @@
     </div>
   </div>
 </section>
-<section class="alt">
+<section id="how" class="cream">
   <div class="wrap">
     <h2>Start with one. Move up from there.</h2>
     
-<div class="step"><b>1</b><div><strong>Free consultation</strong><p><em>For:</em> Owners who know something is eating their time.</p><p><em>What happens:</em> We talk through your week. On Zoom or in person.</p><p><em>You walk away with:</em> A clear first problem to fix, and our honest read on whether we can help.</p></div></div><div class="step"><b>2</b><div><strong>Setup</strong><p><em>For:</em> Owners ready to get rid of that one problem.</p><p><em>What happens:</em> We build the system around the tools you already use and test it with you.</p><p><em>You walk away with:</em> Something working in your business.</p></div></div><div class="step"><b>3</b><div><strong>Training</strong><p><em>For:</em> You and anyone who helps you run the office.</p><p><em>What happens:</em> We practice on your real work.</p><p><em>You walk away with:</em> People who can use it without calling you.</p></div></div><div class="step"><b>4</b><div><strong>Monthly service</strong><p><em>For:</em> Owners who don't want to think about upkeep.</p><p><em>What happens:</em> We watch it, fix what breaks, and make changes. When you are ready, we take on the next problem.</p><p><em>You walk away with:</em> A system that keeps up as your business grows.</p></div></div>
+<div class="step"><b>01</b><div><strong>Free consultation</strong><p><em>For:</em> Owners who know something is eating their time.</p><p><em>What happens:</em> We talk through your week. On Zoom or in person.</p><p><em>You walk away with:</em> A clear first problem to fix, and our honest read on whether we can help.</p></div></div><div class="step"><b>02</b><div><strong>Setup</strong><p><em>For:</em> Owners ready to get rid of that one problem.</p><p><em>What happens:</em> We build the system around the tools you already use and test it with you.</p><p><em>You walk away with:</em> Something working in your business.</p></div></div><div class="step"><b>03</b><div><strong>Training</strong><p><em>For:</em> You and anyone who helps you run the office.</p><p><em>What happens:</em> We practice on your real work.</p><p><em>You walk away with:</em> People who can use it without calling you.</p></div></div><div class="step"><b>04</b><div><strong>Monthly service</strong><p><em>For:</em> Owners who don't want to think about upkeep.</p><p><em>What happens:</em> We watch it, fix what breaks, and make changes. When you are ready, we take on the next problem.</p><p><em>You walk away with:</em> A system that keeps up as your business grows.</p></div></div>
   </div>
 </section>
-<section>
+<section class="dark">
   <div class="wrap">
     <h2>We use this in our own business</h2>
     
 <div class="picks"><div class="pick"><strong>Meeting prep and notes</strong><span>Every meeting is prepped ahead of time. We know who we are talking to, what the meeting is about, what action items were discussed before and how they were handled.</span></div><div class="pick"><strong>Filing</strong><span>Gone are the days of a dozen file cabinets and thousands of folders. Everything goes into one organized space, and any client information is a couple of clicks away.</span></div><div class="pick"><strong>Invoices</strong><span>Finish several jobs in a day and the invoices pile up. Billing becomes part of closing out the job, so it does not wait until late at night.</span></div><div class="pick"><strong>Proposals</strong><span>Writing one from scratch and retyping client details takes hours. The details go in once, a draft comes out, and we review it before it goes to the client.</span></div></div><p>That alone saves us 7 to 10 hours a week in admin work.</p>
   </div>
 </section>
-<section class="alt">
+<section class="cream">
   <div class="wrap">
     <h2>Who we've worked with</h2>
     
 <div class="picks"><div class="pick"><strong>Family-owned cabinet shop</strong><span>[CLIENT STORY: what was slow, what you built, what changed]</span></div><div class="pick"><strong>French patisserie, in progress</strong><span>[CLIENT STORY: what you are working on now]</span></div></div>
   </div>
 </section>
-<section>
+<section class="dark">
   <div class="wrap">
     <h2>Why we do this</h2>
     
 <p>As business owners, we experienced admin work taking time from our clients and our families. You either pay someone to do it and still check behind them, or you do it yourself.</p><p>We have found ways to streamline administrative tasks. Now when the day is done, we can be fully present at home. We can do that for you.</p>
   </div>
 </section>
-<section class="alt">
+<section id="options" class="cream">
   <div class="wrap">
     <h2>Your options</h2>
     
@@ -200,7 +210,7 @@
   </div>
 </section>
 <!-- 60-SECOND CHECK -->
-<section id="quiz">
+<section id="quiz" class="dark">
   <div class="wrap">
     <h2>Start in 60 seconds</h2>
     <p>A few taps, no typing until the end. We will tell you honestly where your time is going and whether we can help.</p>
@@ -323,7 +333,7 @@
 </section>
 <hr class="divider">
 
-<section>
+<section id="faq" class="cream">
   <div class="wrap">
     <h2>Questions owners ask</h2>
     
@@ -331,9 +341,9 @@
   </div>
 </section>
 <!-- CLOSING -->
-<section class="alt">
+<section class="dark">
   <div class="wrap" style="text-align:center;">
-    <p style="font-size:14px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;">What the free consultation looks like</p>
+    <p style="font-size:14px;letter-spacing:2px;color:#e8b84a;text-transform:uppercase;">What the free consultation looks like</p>
     <p>Free, on Zoom or in person within a 60-mile radius of Richmond, Virginia. Monday through Friday, based on open times. You tell us the biggest task eating your office time. We tell you honestly whether we can help, what we would build, and what it would cost. If it is not a fit, you leave with a clearer picture anyway. No pressure, no software pitch.</p>
     <p>Not ready to talk yet? Start with the 60-second check.</p>
     <h2 class="center" style="margin-top:36px;">Your time is worth more than your paperwork.</h2>
