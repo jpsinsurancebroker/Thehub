@@ -58,6 +58,13 @@
   details { border-bottom: 1px solid #e3d3c6; padding: 16px 0; }
   summary { cursor: pointer; font-weight: 700; font-size: 18px; }
   details p { margin: 10px 0 0; }
+  .bring { color: var(--burgundy); font-weight: 700; font-size: 20px; }
+  .calc textarea, .calc input[type=email] { width: 100%; font: inherit; padding: 12px; border: 2px solid #e3d3c6; border-radius: 8px; }
+  .calc input[type=email] { margin-bottom: 12px; }
+  .count { font-size: 13px; color: var(--muted); text-align: right; margin-bottom: 8px; }
+  #c-other { margin-bottom: 22px; }
+  #c-other .btn { border: 0; cursor: pointer; font-family: inherit; }
+  #c-other p { margin: 8px 0 0; }
   .divider { border: 0; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
 
   /* Quiz */
@@ -129,7 +136,7 @@
   <div class="wrap">
     <h2>Sound familiar?</h2>
     
-<div class="picks"><div class="pick"><strong>New customers go cold.</strong><span>We set up follow-ups that keep you front of mind with your customers.</span></div><div class="pick"><strong>Scheduling takes ten messages.</strong><span>We let people book on your calendar and send reminders to you and your client.</span></div><div class="pick"><strong>Quotes eat up your evening.</strong><span>We build a faster way to put your quotes together and follow up with the ones you've already sent.</span></div><div class="pick"><strong>Finished work sits unbilled.</strong><span>Several jobs in a day means a stack of invoices. We make billing a part of finishing the job.</span></div></div><p>Yours isn't here? Bring it to the call.</p>
+<div class="picks"><div class="pick"><strong>New customers go cold.</strong><span>We set up follow-ups that keep you front of mind with your customers.</span></div><div class="pick"><strong>Scheduling takes ten messages.</strong><span>We let people book on your calendar and send reminders to you and your client.</span></div><div class="pick"><strong>Quotes eat up your evening.</strong><span>We build a faster way to put your quotes together and follow up with the ones you've already sent.</span></div><div class="pick"><strong>Finished work sits unbilled.</strong><span>Several jobs in a day means a stack of invoices. We make billing a part of finishing the job.</span></div></div><p class="bring">Yours isn't here? Bring it to the call.</p>
   </div>
 </section>
 <section>
@@ -139,6 +146,15 @@
 <div class="quiz calc">
       <label for="c-job">The job you'd fix first</label>
       <select id="c-job"><option>Follow-ups</option><option>Scheduling</option><option>Quotes</option><option>Invoicing</option><option>Something else</option></select>
+      <form id="c-other" hidden>
+        <label for="c-text">Tell us what it is (one thing or a couple)</label>
+        <textarea id="c-text" name="other_problem" maxlength="100" rows="3" required></textarea>
+        <div class="count"><span id="c-count">0</span> of 100</div>
+        <label for="c-email">Your email, so we can reply</label>
+        <input id="c-email" name="email" type="email" required>
+        <button class="btn btn-gold" type="submit">Send it to us</button>
+        <p id="c-sent" role="status"></p>
+      </form>
       <label for="c-hrs">Hours a week it takes you and your people: <b id="c-h">8</b></label>
       <input id="c-hrs" type="range" min="1" max="40" value="8">
       <div class="result-box" style="margin-top:18px"><p style="margin:0" id="c-out"></p></div>
@@ -396,6 +412,23 @@
     document.getElementById('c-h').textContent = hrs.value;
     document.getElementById('c-out').textContent = 'That is ' + yearly.toLocaleString() + ' hours a year, or about ' + Math.round(yearly / 40) + ' full work weeks.';
   }
+  const job = document.getElementById('c-job'), other = document.getElementById('c-other');
+  const txt = document.getElementById('c-text'), sent = document.getElementById('c-sent');
+  job.addEventListener('change', () => { other.hidden = job.value !== 'Something else'; });
+  txt.addEventListener('input', () => { document.getElementById('c-count').textContent = txt.value.length; });
+  other.addEventListener('submit', async e => {
+    e.preventDefault();
+    sent.textContent = 'Sending...';
+    try {
+      const r = await fetch('https://formspree.io/f/mbggprpa', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(other) });
+      if (!r.ok) throw new Error();
+      sent.textContent = 'Got it. We will be in touch.';
+      other.reset();
+      document.getElementById('c-count').textContent = 0;
+    } catch {
+      sent.textContent = 'That did not send. Text us at (443) 691-2178.';
+    }
+  });
   hrs.addEventListener('input', calc);
   calc();
 </script>
