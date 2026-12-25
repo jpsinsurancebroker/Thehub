@@ -201,6 +201,17 @@
     #how .steps { gap: 16px; }
     #how .step p { font-size: 18px; line-height: 1.45; margin-top: 6px; }
   }
+  @media (min-width: 1000px) {
+    #options { padding: 2.4vh 24px; }
+    #options .wrap { max-width: 1640px; }
+    #options h2 { font-size: clamp(26px, 4vh, 40px); margin-bottom: 2vh; line-height: 1.15; }
+    #options h2::after { margin-top: 1vh; }
+    #options .picks { gap: 1.6vh 18px; margin-bottom: 0; }
+    #options .pick { padding: 1.8vh 28px; font-size: clamp(13.5px, 2.05vh, 19px); line-height: 1.42; }
+    #options .pick strong { font-size: 1.35em; margin-bottom: .3em; }
+    #options .lbl { font-size: 1em; margin-top: .6em; }
+  }
+  #options { scroll-margin-top: 69px; }
 </style>
 </head>
 <body>
